@@ -17,6 +17,7 @@
 
 /* Componentes */
 @import '../components/GlassButton/GlassButton.css';
+@import '../components/GlassSwitch/GlassSwitch.css';
 
 @source '../';
 @source not '../**/*.test.{ts,tsx}';

@@ -1,5 +1,6 @@
 import { MATERIAL_KINDS, useClexxusTheme } from 'clexxus-3d-ui';
 import { GlassButton } from 'clexxus-3d-ui/glass-button';
+import { GlassSwitch } from 'clexxus-3d-ui/glass-switch';
 
 const LABELS = {
   glass: 'Glass',
@@ -22,11 +23,16 @@ export function App() {
         <header className="flex items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">Clexxus 3D UI</h1>
-            <p className="mt-1 text-sm text-(--cx-fg-muted)">Playground · Etapa 3 — GlassButton</p>
+            <p className="mt-1 text-sm text-(--cx-fg-muted)">
+              Playground · Etapa 4 — GlassButton + GlassSwitch
+            </p>
           </div>
-          <GlassButton shape="pill" onClick={() => setTheme(scheme === 'dark' ? 'light' : 'dark')}>
-            Tema: {scheme === 'dark' ? 'Dark' : 'Light'}
-          </GlassButton>
+          <GlassSwitch
+            label="Modo escuro"
+            labelPosition="start"
+            checked={scheme === 'dark'}
+            onCheckedChange={(on) => setTheme(on ? 'dark' : 'light')}
+          />
         </header>
 
         <section className="grid grid-cols-2 gap-5 md:grid-cols-4">
@@ -61,6 +67,15 @@ export function App() {
           <GlassButton material="solid" tone="danger" loading loadingText="Excluindo…">
             Excluir
           </GlassButton>
+        </section>
+
+        <section className="flex flex-wrap items-center gap-6">
+          <GlassSwitch label="Glass" defaultChecked />
+          <GlassSwitch label="Liquid" material="liquid" tone="success" defaultChecked />
+          <div className="rounded-3xl bg-(--cx-neu-base) px-4 py-3">
+            <GlassSwitch label="Neumorphic" material="neumorphic" />
+          </div>
+          <GlassSwitch label="Solid" material="solid" tone="danger" defaultChecked />
         </section>
       </div>
     </main>

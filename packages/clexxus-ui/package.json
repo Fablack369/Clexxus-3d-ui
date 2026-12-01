@@ -25,6 +25,11 @@
       "types": "./dist/components/GlassButton/index.d.ts",
       "import": "./dist/components/GlassButton/index.js"
     },
+    "./glass-switch": {
+      "clexxus-source": "./src/components/GlassSwitch/index.ts",
+      "types": "./dist/components/GlassSwitch/index.d.ts",
+      "import": "./dist/components/GlassSwitch/index.js"
+    },
     "./three": {
       "clexxus-source": "./src/three/index.ts",
       "types": "./dist/three/index.d.ts",
@@ -51,7 +56,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm run clean && pnpm run tokens && pnpm run build:js && pnpm run build:css",
+    "build": "pnpm run clean && pnpm run tokens && pnpm run build:js && pnpm run build:css && pnpm run check:exports",
     "build:js": "vite build",
     "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify && cp ./src/styles/generated/tailwind-theme.css ./dist/theme.css",
     "clean": "rm -rf dist",
@@ -61,7 +66,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "prepublishOnly": "pnpm run build",
-    "tokens": "tsx scripts/build-tokens.ts"
+    "tokens": "tsx scripts/build-tokens.ts",
+    "check:exports": "tsx scripts/check-exports.ts"
   },
   "peerDependencies": {
     "@gsap/react": "^2.1.0",

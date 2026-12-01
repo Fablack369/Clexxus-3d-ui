@@ -7,21 +7,28 @@ import pkg from './package.json' with { type: 'json' };
 /**
  * Vite Library Mode — build da biblioteca publicável.
  *
- * - Multi-entry: cada subpath público em package.json#exports tem um entry aqui.
+ * - Multi-entry: gerado a partir de package.json#exports.
  * - preserveModules: mantém um arquivo por módulo para tree-shaking real.
  * - Dependências e peerDependencies ficam externas (nunca embutidas no bundle).
  * - O CSS é compilado separadamente pela CLI do Tailwind (ver script build:css).
  */
-const entries = {
-  index: resolve(import.meta.dirname, 'src/index.ts'),
-  'three/index': resolve(import.meta.dirname, 'src/three/index.ts'),
-  'tokens/index': resolve(import.meta.dirname, 'src/tokens/index.ts'),
-  'meta/index': resolve(import.meta.dirname, 'src/meta/index.ts'),
-  'components/GlassButton/index': resolve(
-    import.meta.dirname,
-    'src/components/GlassButton/index.ts',
-  ),
-};
+type ExportTarget = { 'clexxus-source'?: string; import?: string };
+
+/**
+ * Entries derivados de package.json#exports (fonte única): cada subpath com
+ * `import` + `clexxus-source` vira um entry. Adicionar um componente = adicionar o export.
+ */
+const entries = Object.fromEntries(
+  Object.values(pkg.exports as Record<string, ExportTarget | string>)
+    .filter(
+      (t): t is Required<ExportTarget> =>
+        typeof t === 'object' && !!t.import && !!t['clexxus-source'],
+    )
+    .map((t) => [
+      t.import.replace(/^\.\/dist\//, '').replace(/\.js$/, ''),
+      resolve(import.meta.dirname, t['clexxus-source']),
+    ]),
+);
 
 const externalPackages = [
   ...Object.keys(pkg.peerDependencies ?? {}),

@@ -1,0 +1,274 @@
+/*
+ * GlassSwitch
+ * <div class="cx-switch-field">                       (só quando há label/description)
+ *   <button role="switch" class="cx-surface cx-switch" data-cx-material data-state>
+ *     .cx-switch__fill   (cor do estado ligado)
+ *     .cx-switch__thumb  (animado pelo Motion: x + largura)
+ *   .cx-switch__text > .cx-switch__label + .cx-switch__description
+ *
+ * Dimensões (--cx-switch-w/h/thumb/pad/fs) vêm de SWITCH_SIZES (TS), aplicadas inline.
+ */
+@layer components {
+  /* --------------------------------------------------------------- campo */
+  .cx-switch-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--cx-font-sans);
+    color: var(--cx-fg);
+    vertical-align: middle;
+  }
+  .cx-switch-field[data-has-description] {
+    align-items: flex-start;
+  }
+  .cx-switch-field[data-label-position='start'] {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .cx-switch-field[data-full-width] {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cx-switch-field[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .cx-switch__text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .cx-switch__label {
+    font-size: var(--cx-switch-fs);
+    font-weight: 540;
+    line-height: 1.3;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cx-switch__description {
+    font-size: calc(var(--cx-switch-fs) - 1px);
+    line-height: 1.4;
+    color: var(--cx-fg-muted);
+  }
+  .cx-switch-field[data-disabled] .cx-switch__label {
+    cursor: not-allowed;
+  }
+
+  /* --------------------------------------------------------------- trilho */
+  .cx-switch {
+    --cx-switch-tone: var(--cx-accent);
+
+    appearance: none;
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--cx-switch-w);
+    height: var(--cx-switch-h);
+    margin: 0;
+    padding: 0;
+    border-radius: var(--cx-radius-full);
+    /* Trilho rebaixado: usa a sombra "pressionada" do material. */
+    box-shadow: var(--cx-surface-shadow-pressed);
+    cursor: pointer;
+    outline: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cx-switch-field[data-has-description] .cx-switch {
+    margin-top: 1px;
+  }
+
+  .cx-switch[data-tone='neutral'] {
+    --cx-switch-tone: var(--cx-fg-muted);
+  }
+  .cx-switch[data-tone='neutral'] .cx-switch__thumb {
+    color: #353c4e;
+  }
+  .cx-switch[data-tone='success'] {
+    --cx-switch-tone: var(--cx-success);
+  }
+  .cx-switch[data-tone='danger'] {
+    --cx-switch-tone: var(--cx-danger);
+  }
+
+  /* Véu de hover */
+  .cx-switch::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--cx-highlight) 8%, transparent);
+    opacity: 0;
+    transition: opacity calc(var(--cx-duration-base) * var(--cx-motion-scale, 1))
+      var(--cx-ease-standard);
+  }
+  @media (hover: hover) {
+    .cx-switch:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+  }
+
+  .cx-switch:focus-visible {
+    outline: 2px solid var(--cx-focus);
+    outline-offset: 2px;
+  }
+  .cx-switch:disabled {
+    cursor: not-allowed;
+  }
+  .cx-switch:disabled:not(.cx-switch-field .cx-switch) {
+    opacity: 0.5;
+  }
+
+  /* ----------------------------------------------------- preenchimento ON */
+  .cx-switch__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: color-mix(in srgb, var(--cx-switch-tone) 80%, transparent);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--cx-shade) 25%, transparent);
+    transition: opacity calc(var(--cx-duration-base) * var(--cx-motion-scale, 1))
+      var(--cx-ease-standard);
+  }
+  .cx-switch[data-state='on'] .cx-switch__fill {
+    opacity: 1;
+  }
+
+  .cx-switch[data-cx-material='liquid'] .cx-switch__fill {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--cx-switch-tone) 55%, transparent),
+      color-mix(in srgb, var(--cx-switch-tone) 75%, transparent)
+    );
+  }
+  .cx-switch[data-cx-material='neumorphic'] .cx-switch__fill {
+    background: color-mix(in srgb, var(--cx-switch-tone) 82%, var(--cx-neu-base));
+    box-shadow:
+      inset calc(var(--cx-light-x) * 2px) calc(var(--cx-light-y) * 2px) 4px
+        color-mix(in srgb, var(--cx-shade) 35%, transparent),
+      inset calc(var(--cx-light-x) * -1px) calc(var(--cx-light-y) * -1px) 2px
+        color-mix(in srgb, #fff 30%, transparent);
+  }
+  .cx-switch[data-cx-material='solid'] .cx-switch__fill {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--cx-switch-tone) 82%, var(--cx-shade)),
+      var(--cx-switch-tone)
+    );
+  }
+
+  /* Trilho de vidro: canal levemente sombreado para contrastar com o polegar claro
+     (contraste de componente ≥ 3:1 também no tema light). */
+  .cx-switch[data-cx-material='glass'] {
+    --cx-surface-bg: color-mix(
+      in srgb,
+      var(--cx-shade) 16%,
+      color-mix(in srgb, var(--cx-glass-tint) calc(var(--cx-glass-opacity) * 100%), transparent)
+    );
+    --cx-surface-border: color-mix(in srgb, var(--cx-fg) 18%, transparent);
+  }
+  .cx-switch[data-cx-material='liquid'] {
+    --cx-surface-bg: color-mix(
+      in srgb,
+      var(--cx-shade) 16%,
+      color-mix(in srgb, var(--cx-liquid-tint) calc(var(--cx-liquid-opacity) * 100%), transparent)
+    );
+    --cx-surface-border: color-mix(in srgb, var(--cx-fg) 18%, transparent);
+  }
+
+  /* Trilho sólido desligado: canal neutro (o tom aparece só ao ligar). */
+  .cx-switch[data-cx-material='solid'] {
+    --cx-surface-bg: color-mix(in srgb, var(--cx-fg) 14%, var(--cx-bg));
+    --cx-surface-border: color-mix(in srgb, var(--cx-fg) 16%, transparent);
+    --cx-surface-highlight: linear-gradient(transparent, transparent);
+    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--cx-shade) 35%, transparent);
+  }
+
+  /* --------------------------------------------------------------- polegar */
+  .cx-switch__thumb {
+    position: absolute;
+    z-index: 2;
+    top: calc(50% - var(--cx-switch-thumb) / 2);
+    left: var(--cx-switch-pad);
+    width: var(--cx-switch-thumb);
+    height: var(--cx-switch-thumb);
+    border-radius: var(--cx-radius-full);
+    color: var(--cx-switch-tone);
+    background: linear-gradient(180deg, #fff, #eef1f6);
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--cx-shade) 18%, transparent),
+      0 2px 6px color-mix(in srgb, var(--cx-shade) 24%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--cx-shade) 6%, transparent);
+    pointer-events: none;
+  }
+
+  .cx-switch[data-cx-material='liquid'] .cx-switch__thumb {
+    background: color-mix(in srgb, #fff 62%, transparent);
+    -webkit-backdrop-filter: blur(2px) saturate(1.8);
+    backdrop-filter: blur(2px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 95%, transparent),
+      inset 0 0 6px color-mix(in srgb, #fff 55%, transparent),
+      0 2px 8px color-mix(in srgb, var(--cx-shade) 25%, transparent);
+  }
+
+  .cx-switch[data-cx-material='neumorphic'] .cx-switch__thumb {
+    background:
+      linear-gradient(
+        var(--cx-light-angle),
+        color-mix(in srgb, var(--cx-neu-light) 45%, transparent),
+        transparent
+      ),
+      color-mix(in srgb, var(--cx-highlight) 16%, var(--cx-neu-base));
+    box-shadow:
+      calc(var(--cx-light-x) * 3px) calc(var(--cx-light-y) * 3px) 6px
+        color-mix(in srgb, var(--cx-neu-dark) calc(var(--cx-neu-intensity) * 100%), transparent),
+      calc(var(--cx-light-x) * -2px) calc(var(--cx-light-y) * -2px) 5px
+        color-mix(in srgb, var(--cx-neu-light) calc(var(--cx-neu-intensity) * 100%), transparent);
+  }
+
+  .cx-switch[data-cx-material='solid'] .cx-switch__thumb {
+    background: linear-gradient(180deg, #fff, #e3e8f0);
+    box-shadow:
+      inset 0 -2px 0 color-mix(in srgb, var(--cx-shade) 14%, transparent),
+      0 1px 0 color-mix(in srgb, var(--cx-shade) 30%, transparent),
+      0 3px 8px color-mix(in srgb, var(--cx-shade) 30%, transparent);
+  }
+
+  /* Ícones dentro do polegar */
+  .cx-switch__icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity calc(var(--cx-duration-fast) * var(--cx-motion-scale, 1))
+      var(--cx-ease-standard);
+  }
+  .cx-switch__icon > svg {
+    width: 62%;
+    height: 62%;
+  }
+  .cx-switch__icon[data-icon='off'] {
+    color: var(--cx-fg-subtle);
+  }
+  .cx-switch[data-state='on'] .cx-switch__icon[data-icon='on'],
+  .cx-switch[data-state='off'] .cx-switch__icon[data-icon='off'] {
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    .cx-switch__thumb {
+      background: ButtonText;
+    }
+    .cx-switch[data-state='on'] .cx-switch__fill {
+      background: Highlight;
+      opacity: 1;
+    }
+  }
+}
