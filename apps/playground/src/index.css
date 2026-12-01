@@ -1,9 +1,26 @@
-/* Tailwind do próprio playground (sem prefixo) — independente do CSS da biblioteca. */
+/* Tailwind do próprio playground (sem prefixo) + tokens da biblioteca (bg-cx-*, text-cx-*, rounded-cx-*…). */
 @import 'tailwindcss';
 @import 'clexxus-3d-ui/theme.css';
 
+html {
+  background: var(--cx-bg);
+  color: var(--cx-fg);
+  transition: background-color 400ms ease;
+}
+
 body {
   margin: 0;
+  min-height: 100dvh;
   font-family: var(--cx-font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cx-accent) 35%, transparent);
+}
+
+@keyframes pg-travel {
+  to {
+    left: calc(100% - 20px);
+  }
 }

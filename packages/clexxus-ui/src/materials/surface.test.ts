@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { materialVars } from './surface';
+import { lightVars, materialVars } from './surface';
 
 describe('materialVars', () => {
   it('converte parâmetros em variáveis CSS com unidades', () => {
@@ -22,5 +22,16 @@ describe('materialVars', () => {
   it('ignora chaves desconhecidas e entrada vazia', () => {
     expect(materialVars('glass', undefined)).toEqual({});
     expect(materialVars('glass', { foo: 1 } as never)).toEqual({});
+  });
+});
+
+describe('lightVars', () => {
+  it('gera ângulo e componentes x/y da direção da luz', () => {
+    expect(lightVars(135)).toEqual({
+      '--cx-light-angle': '135deg',
+      '--cx-light-x': '0.7071',
+      '--cx-light-y': '0.7071',
+    });
+    expect(lightVars(0)['--cx-light-y']).toBe('-1');
   });
 });

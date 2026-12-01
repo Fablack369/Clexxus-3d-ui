@@ -4,7 +4,7 @@ Biblioteca pessoal de componentes visuais para React — **Glassmorphism**, **Li
 **Neumorphism** e **componentes 3D** (Three.js / React Three Fiber) — guiada por um design
 system centralizado.
 
-> Status: **Etapa 5 — infraestrutura 3D** concluída. Ver roadmap abaixo.
+> Status: **Etapa 6 — playground completo** concluída. Ver roadmap abaixo.
 
 ## Estrutura
 
@@ -86,5 +86,5 @@ Detalhes dos tokens: [docs/TOKENS.md](docs/TOKENS.md).
 3. ✅ GlassButton (4 materiais, tons, tamanhos, formas, ícones, loading, refração Liquid Glass)
 4. ✅ GlassSwitch (4 materiais, controlado/não controlado, label/descrição, ícones, formulários)
 5. ✅ Infraestrutura 3D (ClexxusCanvas sob demanda, qualidade por dispositivo, fallback CSS, luzes/ambiente/materiais do tema, GlassShape, useTween3D)
-6. ⬜ Playground completo
+6. ✅ Playground (menu por categorias, galeria, página por componente com controles gerados dos metadados, demos, código gerado, props, acessibilidade, tokens e laboratório de materiais)
 7. ⬜ Empacotamento validado + documentação de arquitetura

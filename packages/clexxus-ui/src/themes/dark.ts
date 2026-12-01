@@ -11,7 +11,8 @@ export const darkTheme: ClexxusTheme = {
     bgElevated: '#0e1320',
     fg: '#eef2fa',
     fgMuted: '#a9b3c7',
-    fgSubtle: '#6b768c',
+    // Contraste AA (≥ 4,5:1) sobre o fundo e superfícies elevadas.
+    fgSubtle: '#808ba1',
     border: '#ffffff1f',
     borderStrong: '#ffffff3d',
     accent: palette.azure[400],

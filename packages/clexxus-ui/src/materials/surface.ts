@@ -140,3 +140,19 @@ export function materialVars<K extends MaterialKind>(
   }
   return out;
 }
+
+/**
+ * Direção da luz para um elemento específico (sobrescreve o tema localmente).
+ * Inclui as componentes `--cx-light-x/y` já calculadas, pois elas são derivadas no
+ * escopo do tema e não recalculam sozinhas quando só o ângulo muda num descendente.
+ *
+ * @example <div style={lightVars(45)}>…</div>
+ */
+export function lightVars(angleDeg: number): CssVars {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    '--cx-light-angle': `${angleDeg}deg`,
+    '--cx-light-x': `${+Math.sin(rad).toFixed(4)}`,
+    '--cx-light-y': `${+(-Math.cos(rad)).toFixed(4)}`,
+  };
+}

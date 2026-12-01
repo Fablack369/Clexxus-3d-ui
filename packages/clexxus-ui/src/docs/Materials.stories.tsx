@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
-import { materialVars, type MaterialKind } from '../materials/surface';
+import { lightVars, materialVars, type MaterialKind } from '../materials/surface';
 import './docs.css';
 
 const DESCRIPTIONS: Record<MaterialKind, { title: string; text: string }> = {
@@ -137,7 +137,7 @@ export const Laboratorio: StoryObj<LabArgs> = {
             : materialVars('solid', { tone: a.tone, depth: a.depth, gloss: a.gloss });
     const style = {
       ...vars,
-      '--cx-light-angle': `${a.lightAngle}deg`,
+      ...lightVars(a.lightAngle),
       '--cx-reflection': String(a.reflection),
       width: 320,
       minHeight: 190,

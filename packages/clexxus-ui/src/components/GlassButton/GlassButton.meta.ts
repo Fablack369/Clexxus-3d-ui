@@ -96,8 +96,9 @@ export const glassButtonMeta: ComponentMeta = {
     {
       name: 'glow',
       type: 'boolean',
-      default: 'true (glass/liquid)',
-      description: 'Brilho especular que segue o ponteiro (apenas mouse).',
+      default: true,
+      description:
+        'Brilho especular que segue o ponteiro (apenas mouse). Padrão: ativo em glass/liquid, inativo nos demais.',
       control: { type: 'boolean' },
       group: 'Comportamento',
     },

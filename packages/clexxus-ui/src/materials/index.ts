@@ -1,6 +1,7 @@
 export {
   MATERIAL_KINDS,
   MATERIAL_VAR_SPEC,
+  lightVars,
   materialVars,
   type GlassParams,
   type LiquidParams,
