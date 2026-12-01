@@ -8,13 +8,17 @@
  *  5. build de produção
  *  6. tree-shaking: o entry que importa só o GlassButton não pode conter
  *     switch, canvas, three.js nem o provider
+ *  7. orçamento de tamanho: React + GlassButton abaixo de BUDGET_KB (gzip)
  */
 import { execSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
+/** React 19 (~66 kB gzip) + GlassButton (~2 kB) + margem. */
+const BUDGET_KB = 75;
 const lib = join(root, 'packages/clexxus-ui');
 const run = (cmd, cwd) => {
   console.log(`\n$ ${cmd}`);
@@ -33,7 +37,6 @@ try {
   const peers = [
     'react@~19.3.1',
     'react-dom@~19.3.1',
-    'motion@^14',
     'three@~0.187.0',
     '@react-three/fiber@~9.8.2',
     '@react-three/drei@~10.7.9',
@@ -71,7 +74,16 @@ try {
       `Tree-shaking falhou — vazou: ${leaks.map(([n, d]) => `${d} (${n})`).join(', ')}`,
     );
   }
-  console.log('\n✓ Pacote verificado: tipos (bundler + nodenext), build e tree-shaking OK');
+  const gzipKb = gzipSync(code, { level: 9 }).length / 1024;
+  if (gzipKb > BUDGET_KB) {
+    throw new Error(
+      `Orçamento excedido: entry "só botão" com ${gzipKb.toFixed(1)} kB gzip (limite ${BUDGET_KB} kB)`,
+    );
+  }
+  console.log(
+    `\n✓ Entry "só botão": ${gzipKb.toFixed(1)} kB gzip (orçamento ${BUDGET_KB} kB, inclui React)`,
+  );
+  console.log('✓ Pacote verificado: tipos (bundler + nodenext), build, tree-shaking e tamanho OK');
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

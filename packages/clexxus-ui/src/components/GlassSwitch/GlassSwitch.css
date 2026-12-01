@@ -3,7 +3,7 @@
  * <div class="cx-switch-field">                       (só quando há label/description)
  *   <button role="switch" class="cx-surface cx-switch" data-cx-material data-state>
  *     .cx-switch__fill   (cor do estado ligado)
- *     .cx-switch__thumb  (animado pelo Motion: x + largura)
+ *     .cx-switch__thumb  (translate + largura com mola CSS linear())
  *   .cx-switch__text > .cx-switch__label + .cx-switch__description
  *
  * Dimensões (--cx-switch-w/h/thumb/pad/fs) vêm de SWITCH_SIZES (TS), aplicadas inline.
@@ -205,6 +205,27 @@
       0 2px 6px color-mix(in srgb, var(--cx-shade) 24%, transparent),
       inset 0 -1px 0 color-mix(in srgb, var(--cx-shade) 6%, transparent);
     pointer-events: none;
+
+    /* Mola física em CSS (linear() gerado dos tokens); escala pela velocidade global. */
+    --_cx-spring: calc(var(--cx-spring-snappy-duration) * var(--cx-motion-scale, 1));
+    --_cx-stretch: calc(var(--cx-switch-stretch, 0px) * min(var(--cx-motion-scale, 1), 1));
+    translate: 0 0;
+    transition:
+      translate var(--_cx-spring) var(--cx-spring-snappy),
+      width var(--_cx-spring) var(--cx-spring-snappy),
+      background calc(var(--cx-duration-base) * var(--cx-motion-scale, 1)) var(--cx-ease-standard);
+  }
+
+  .cx-switch[data-state='on'] .cx-switch__thumb {
+    translate: var(--cx-switch-travel) 0;
+  }
+
+  /* Pressionado: o polegar "estica" na direção do movimento (anulado com movimento reduzido). */
+  .cx-switch:active:not(:disabled) .cx-switch__thumb {
+    width: calc(var(--cx-switch-thumb) + var(--_cx-stretch));
+  }
+  .cx-switch[data-state='on']:active:not(:disabled) .cx-switch__thumb {
+    translate: calc(var(--cx-switch-travel) - var(--_cx-stretch)) 0;
   }
 
   .cx-switch[data-cx-material='liquid'] .cx-switch__thumb {

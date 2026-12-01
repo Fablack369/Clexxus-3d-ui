@@ -104,6 +104,10 @@
   --shadow-3: var(--cx-elevation-3);
   --shadow-4: var(--cx-elevation-4);
   --shadow-5: var(--cx-elevation-5);
+  --ease-spring-snappy: var(--cx-spring-snappy);
+  --ease-spring-smooth: var(--cx-spring-smooth);
+  --ease-spring-bouncy: var(--cx-spring-bouncy);
+  --ease-spring-gentle: var(--cx-spring-gentle);
 }
 
 @layer theme {
@@ -115,6 +119,14 @@
   --cx-duration-slow: 400ms;
   --cx-duration-slower: 640ms;
   --cx-duration-ambient: 1200ms;
+  --cx-spring-snappy: linear(0, 0.0173, 0.0593, 0.119, 0.1902, 0.2681, 0.3487, 0.4291, 0.5069, 0.5715, 0.6403, 0.7031, 0.7595, 0.8093, 0.8528, 0.89, 0.9215, 0.9477, 0.9691, 0.9863, 0.9997, 1.0099, 1.0173, 1.0224, 1.0256, 1.0273, 1.0278, 1.0274, 1.0263, 1.0247, 1.0228, 1.0207, 1.0184, 1.0162, 1.014, 1.012, 1.01, 1.0083, 1.0067, 1.0053, 1.0041, 1.0031, 1.0023, 1.0016, 1.0009, 1.0004, 1.0001, 0.9998, 0.9995, 0.9994, 1);
+  --cx-spring-snappy-duration: 397ms;
+  --cx-spring-smooth: linear(0, 0.0101, 0.039, 0.0765, 0.1278, 0.179, 0.2333, 0.2961, 0.3521, 0.4139, 0.467, 0.5179, 0.5719, 0.6168, 0.6586, 0.7018, 0.737, 0.7728, 0.8016, 0.8276, 0.8537, 0.8742, 0.8947, 0.9106, 0.9246, 0.9384, 0.9489, 0.9591, 0.9669, 0.9735, 0.9798, 0.9845, 0.9889, 0.9921, 0.9948, 0.9972, 0.9989, 1.0003, 1.0015, 1.0022, 1.0029, 1.0032, 1.0035, 1.0036, 1.0036, 1.0036, 1.0035, 1.0034, 1.0032, 1.003, 1.0028, 1.0026, 1.0024, 1.0021, 1.0019, 1.0017, 1.0016, 1.0014, 1.0012, 1.0011, 1.001, 1.0008, 1.0007, 1.0006, 1);
+  --cx-spring-smooth-duration: 537ms;
+  --cx-spring-bouncy: linear(0, 0.0323, 0.1227, 0.2431, 0.3847, 0.5469, 0.6955, 0.8437, 0.9639, 1.0635, 1.1455, 1.1982, 1.2293, 1.2414, 1.236, 1.2179, 1.1881, 1.1545, 1.1183, 1.0794, 1.0455, 1.0132, 0.9883, 0.9688, 0.9539, 0.9455, 0.9419, 0.9425, 0.9465, 0.9528, 0.9613, 0.9699, 0.9794, 0.9877, 0.9952, 1.0019, 1.0069, 1.0105, 1.0129, 1.014, 1.014, 1.0131, 1.0117, 1.0098, 1.0076, 1.0055, 1.0033, 1.0015, 0.9999, 0.9985, 0.9976, 0.997, 0.9967, 0.9966, 0.9968, 0.9971, 0.9975, 0.998, 0.9986, 0.9991, 0.9996, 1, 1.0003, 1.0005, 1);
+  --cx-spring-bouncy-duration: 855ms;
+  --cx-spring-gentle: linear(0, 0.0098, 0.0346, 0.0708, 0.1153, 0.1654, 0.2191, 0.2747, 0.3308, 0.3864, 0.4405, 0.4879, 0.5377, 0.5847, 0.6287, 0.6696, 0.7074, 0.742, 0.7736, 0.8022, 0.8281, 0.8513, 0.8721, 0.8905, 0.9069, 0.9213, 0.934, 0.945, 0.9547, 0.963, 0.9701, 0.9762, 0.9814, 0.9854, 0.9892, 0.9923, 0.9949, 0.997, 0.9987, 1, 1.0011, 1.0019, 1.0025, 1.0029, 1.0032, 1.0034, 1.0035, 1.0035, 1.0034, 1.0033, 1.0031, 1.003, 1.0028, 1.0026, 1.0024, 1.0022, 1.002, 1.0019, 1.0017, 1.0015, 1.0014, 1.0012, 1.0011, 1.001, 1);
+  --cx-spring-gentle-duration: 701ms;
   --cx-depth-flat: 0px;
   --cx-depth-raised: 2px;
   --cx-depth-floating: 8px;
@@ -263,6 +275,15 @@
   --cx-elevation-3: 0px 4px 8px 0px color-mix(in srgb, var(--cx-shade) calc(14% * var(--cx-shadow-strength, 1)), transparent), 0px 16px 40px -8px color-mix(in srgb, var(--cx-shade) calc(28% * var(--cx-shadow-strength, 1)), transparent);
   --cx-elevation-4: 0px 8px 16px 0px color-mix(in srgb, var(--cx-shade) calc(14% * var(--cx-shadow-strength, 1)), transparent), 0px 28px 64px -12px color-mix(in srgb, var(--cx-shade) calc(34% * var(--cx-shadow-strength, 1)), transparent);
   --cx-elevation-5: 0px 12px 24px 0px color-mix(in srgb, var(--cx-shade) calc(16% * var(--cx-shadow-strength, 1)), transparent), 0px 40px 96px -16px color-mix(in srgb, var(--cx-shade) calc(42% * var(--cx-shadow-strength, 1)), transparent);
+  }
+
+  @supports not (transition-timing-function: linear(0, 1)) {
+    :root {
+    --cx-spring-snappy: var(--cx-ease-overshoot);
+    --cx-spring-smooth: var(--cx-ease-out);
+    --cx-spring-bouncy: var(--cx-ease-overshoot);
+    --cx-spring-gentle: var(--cx-ease-out);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

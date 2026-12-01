@@ -115,6 +115,14 @@ describe('GlassSwitch', () => {
     expect(sw.style.getPropertyValue('--cx-switch-w')).toBe('58px');
   });
 
+  it('expõe deslocamento e esticada do polegar para a mola CSS', () => {
+    render(<GlassSwitch aria-label="x" size="md" />);
+    const sw = screen.getByRole('switch');
+    // 46 - 2×1 (borda) - 2×2 (pad) - 20 (polegar) = 20px
+    expect(sw.style.getPropertyValue('--cx-switch-travel')).toBe('20px');
+    expect(sw.style.getPropertyValue('--cx-switch-stretch')).toBe('5px');
+  });
+
   it('className/style vão para o campo quando há label', () => {
     const { container } = render(<GlassSwitch label="x" className="extra" />);
     expect(container.firstElementChild).toHaveClass('cx-switch-field', 'extra');

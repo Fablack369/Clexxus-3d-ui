@@ -14,7 +14,7 @@ organizado, por que, e como estendê-lo**. As decisões estão registradas em [`
 │  packages/clexxus-ui   (npm: clexxus-3d-ui)                            │
 │  ├─ tokens  ──► themes ──► CSS gerado (--cx-*) ──► materiais CSS       │
 │  │                 │                                   │               │
-│  │                 └──► objeto do tema (JS) ──► 3D / Motion / GSAP     │
+│  │                 └──► objeto do tema (JS) ──► 3D / GSAP / seu app     │
 │  ├─ components (DOM, CSS-first)      ← GlassButton, GlassSwitch        │
 │  ├─ three      (entry separado, sob demanda) ← ClexxusCanvas, ...      │
 │  ├─ meta       (metadados → playground/docs)                           │
@@ -131,8 +131,9 @@ Padrão de cada componente (ver [`CONTRIBUTING-COMPONENTS.md`](CONTRIBUTING-COMP
 - Estilos em CSS próprio com atributos `data-*` (`data-size`, `data-tone`, `data-state`…), na camada
   `@layer components` — utilities `cx:` ou do Tailwind do consumidor sobrescrevem.
 - Estado controlado/não controlado via `useControllableState`.
-- Micro-interações com **Motion** (`LazyMotion` + `domAnimation`), molas reescaladas pela velocidade
-  global (`withSpeed`), desligadas com movimento reduzido.
+- Micro-interações **100% CSS**: molas físicas convertidas em `linear()` a partir dos tokens
+  (`--cx-spring-*`, `--cx-spring-*-duration`), escaladas pela velocidade global e anuladas com
+  movimento reduzido ([ADR 0012](adr/0012-molas-css-linear.md)). Nenhuma biblioteca de animação.
 - Durações CSS sempre `calc(var(--cx-duration-*) * var(--cx-motion-scale, 1))`.
 
 ---
@@ -164,26 +165,28 @@ ClexxusCanvas (sem three.js)
 ambiente e densidade de geometria. A aparência do vidro é mantida consistente entre os níveis.
 
 **GSAP** anima objetos 3D via `useTween3D` (tokens de duração/curva, `invalidate()` automático).
-**Motion** anima a UI DOM. Ambos leem as mesmas curvas ([ADR 0005](adr/0005-motion-ui-gsap-3d.md)).
+A UI DOM anima só com CSS (molas `linear()`). Ambos leem as mesmas curvas e durações dos tokens.
 
 ---
 
 ## 7. Desempenho
 
-| Técnica                                      | Onde                                   |
-| -------------------------------------------- | -------------------------------------- |
-| Subpaths + `preserveModules` + `sideEffects` | tree-shaking real por componente       |
-| three.js/R3F em chunk separado e `lazy`      | `ClexxusCanvas`                        |
-| Montagem só perto da viewport                | `useInViewport` (200px)                |
-| Render sob demanda, pausa fora da tela       | `frameloop`                            |
-| DPR adaptativo e qualidade por dispositivo   | `PerformanceMonitor`, `useDeviceTier`  |
-| Ambiente procedural renderizado uma vez      | `ClexxusEnvironment` (`frames={1}`)    |
-| `LazyMotion` + `domAnimation`                | componentes DOM                        |
-| CSS no lugar de JS                           | vidro, sombras, hover, brilho, spinner |
+| Técnica                                       | Onde                                   |
+| --------------------------------------------- | -------------------------------------- |
+| Subpaths + `preserveModules` + `sideEffects`  | tree-shaking real por componente       |
+| three.js/R3F em chunk separado e `lazy`       | `ClexxusCanvas`                        |
+| Montagem só perto da viewport                 | `useInViewport` (200px)                |
+| Render sob demanda, pausa fora da tela        | `frameloop`                            |
+| DPR adaptativo e qualidade por dispositivo    | `PerformanceMonitor`, `useDeviceTier`  |
+| Ambiente procedural renderizado uma vez       | `ClexxusEnvironment` (`frames={1}`)    |
+| Molas em CSS `linear()` (sem lib de animação) | componentes DOM                        |
+| CSS no lugar de JS                            | vidro, sombras, hover, brilho, spinner |
 
 Medido no consumidor de teste (Vite, produção): importar só o `GlassButton` não inclui switch,
-canvas, three.js nem provider. O custo do botão sobre o React é ~42 kB gzip, quase todo do
-Motion (compartilhado entre componentes).
+canvas, three.js nem provider, e custa **~1,8 kB gzip de JS** sobre o React (botão + switch: ~2,6 kB),
+mais o CSS compartilhado da biblioteca (~6,8 kB gzip). Antes da troca do Motion por molas CSS o
+botão custava ~42 kB ([ADR 0012](adr/0012-molas-css-linear.md)). `pnpm verify:package` falha se o
+entry "só botão" (React incluso) passar de 75 kB gzip.
 
 ---
 
@@ -201,8 +204,8 @@ Motion (compartilhado entre componentes).
 ## 9. Build e distribuição
 
 - **Vite Library Mode**, ESM-only, `preserveModules`; entries **derivados de `package.json#exports`**.
-- `peerDependencies`: `react`, `react-dom`, `motion` (obrigatórias); `three`, `@react-three/*`,
-  `gsap` (opcionais — só para `/three`).
+- `peerDependencies`: `react`, `react-dom` (obrigatórias); `three`, `@react-three/*`,
+  `gsap` (opcionais — só para `/three`). Nenhuma biblioteca de animação para a UI DOM.
 - CSS compilado pela CLI do Tailwind (`dist/styles.css`), sem preflight, utilities `cx:`.
 - `.d.ts` via `vite-plugin-dts` + pós-processamento que adiciona extensões `.js`
   (compatível com `moduleResolution` `bundler` e `node16/nodenext`).

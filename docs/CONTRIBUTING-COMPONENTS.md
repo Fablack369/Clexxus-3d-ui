@@ -27,8 +27,9 @@ packages/clexxus-ui/src/components/GlassCard/
   `className="cx-surface …" data-cx-material={material} style={materialVars(material, overrides)}`.
 - Variantes como `data-*` (`data-size`, `data-tone`), não como classes geradas em JS.
 - Estado de formulário: `useControllableState` (controlado + não controlado).
-- Animações: Motion com `LazyMotion features={domAnimation}` e `useMotionPreferences()`
-  (`motion.spring('snappy')`, `motion.reduce`).
+- Animações: **CSS** com as molas dos tokens — `transition: <prop> calc(var(--cx-spring-snappy-duration) *
+var(--cx-motion-scale, 1)) var(--cx-spring-snappy)`. Para escala ao pressionar, use `.cx-pressable` +
+  `--cx-press-scale`. Nada de biblioteca de animação em componentes DOM ([ADR 0012](adr/0012-molas-css-linear.md)).
 - Avise em desenvolvimento quando faltar nome acessível.
 
 ## 3. CSS

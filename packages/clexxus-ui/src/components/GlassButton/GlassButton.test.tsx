@@ -153,4 +153,14 @@ describe('GlassButton', () => {
     expect(button).toHaveAttribute('type', 'submit');
     expect(button).toHaveAttribute('name', 'acao');
   });
+
+  it('pressScale vira --cx-press-scale (mola CSS); false desativa', () => {
+    const { rerender } = render(<GlassButton>Ok</GlassButton>);
+    const button = screen.getByRole('button');
+    expect(button.style.getPropertyValue('--cx-press-scale')).toBe('');
+    rerender(<GlassButton pressScale={0.9}>Ok</GlassButton>);
+    expect(button.style.getPropertyValue('--cx-press-scale')).toBe('0.9');
+    rerender(<GlassButton pressScale={false}>Ok</GlassButton>);
+    expect(button.style.getPropertyValue('--cx-press-scale')).toBe('1');
+  });
 });

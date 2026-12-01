@@ -214,17 +214,32 @@
   }
 
   /* ------------------------------------------------- interação (opcional) */
+  /*
+   * Pressionar: sombra "afundada", deslocamento (material sólido) e escala com mola
+   * física em CSS puro (`linear()` gerado dos tokens) — sem JavaScript por quadro.
+   * --cx-press-scale: escala alvo (1 = sem escala). Com movimento reduzido
+   * (--cx-motion-scale: 0) a escala é anulada e a transição fica instantânea.
+   */
   .cx-pressable {
-    transition-property: box-shadow, translate, background, border-color, color, opacity;
-    transition-duration: calc(var(--cx-duration-fast) * var(--cx-motion-scale, 1));
-    transition-timing-function: var(--cx-ease-standard);
+    --cx-press-scale: 1;
+    --_cx-fast: calc(var(--cx-duration-fast) * var(--cx-motion-scale, 1));
+    --_cx-spring: calc(var(--cx-spring-snappy-duration) * var(--cx-motion-scale, 1));
+
+    transition:
+      box-shadow var(--_cx-fast) var(--cx-ease-standard),
+      translate var(--_cx-fast) var(--cx-ease-standard),
+      background var(--_cx-fast) var(--cx-ease-standard),
+      border-color var(--_cx-fast) var(--cx-ease-standard),
+      color var(--_cx-fast) var(--cx-ease-standard),
+      opacity var(--_cx-fast) var(--cx-ease-standard),
+      scale var(--_cx-spring) var(--cx-spring-snappy);
   }
 
   .cx-pressable:active:not(:disabled, [aria-disabled='true']),
   .cx-pressable[data-pressed] {
     box-shadow: var(--cx-surface-shadow-pressed);
-    /* `translate` (e não `transform`) para compor com animações de escala do Motion. */
     translate: 0 var(--cx-surface-press-offset);
+    scale: calc(1 - (1 - var(--cx-press-scale)) * min(var(--cx-motion-scale, 1), 1));
   }
 
   /* ------------------------------------------------------------ fallbacks */

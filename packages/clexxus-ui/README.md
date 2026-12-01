@@ -4,12 +4,13 @@ Componentes React com **Glassmorphism**, **Liquid Glass**, **Neumorphism** e **3
 design system centralizado. CSS primeiro, WebGL só onde agrega.
 
 ```bash
-pnpm add clexxus-3d-ui motion
+pnpm add clexxus-3d-ui
 # opcional — apenas para clexxus-3d-ui/three:
 pnpm add three @react-three/fiber @react-three/drei gsap
 ```
 
-Requer React 19. Pacote **ESM-only** (use `import`).
+Requer React 19. Pacote **ESM-only** (use `import`). Nenhuma biblioteca de animação é necessária:
+as micro-interações (incluindo as molas) são CSS puro.
 
 ## Configuração
 

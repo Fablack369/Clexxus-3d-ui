@@ -41,7 +41,7 @@ Para validar o playground contra o pacote **compilado** (como um consumidor exte
 ## Uso em outro projeto
 
 ```bash
-pnpm add clexxus-3d-ui motion
+pnpm add clexxus-3d-ui
 # apenas para componentes 3D:
 pnpm add three @react-three/fiber @react-three/drei gsap
 ```

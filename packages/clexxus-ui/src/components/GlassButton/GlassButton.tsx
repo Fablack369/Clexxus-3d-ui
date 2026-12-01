@@ -1,14 +1,12 @@
-import { domAnimation, LazyMotion, type MotionStyle } from 'motion/react';
-import * as m from 'motion/react-m';
 import {
   useEffect,
   useId,
   type ComponentPropsWithRef,
+  type CSSProperties,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { useMotionPreferences } from '../../animations/useMotionPreferences';
 import { LiquidRefractionFilter } from '../../materials/filters/LiquidRefractionFilter';
 import {
   materialVars,
@@ -16,23 +14,14 @@ import {
   type MaterialKind,
   type MaterialOverrides,
 } from '../../materials/surface';
-import { cn } from '../../utils/cn';
+import { joinClasses } from '../../utils/joinClasses';
 
 export type GlassButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 export type GlassButtonShape = 'rounded' | 'pill' | 'circle';
 export type GlassButtonTone = 'neutral' | 'accent' | 'success' | 'danger';
 
-/** Props nativas de <button>, exceto as que conflitam com o Motion. */
-type NativeButtonProps = Omit<
-  ComponentPropsWithRef<'button'>,
-  | 'children'
-  | 'onDrag'
-  | 'onDragStart'
-  | 'onDragEnd'
-  | 'onAnimationStart'
-  | 'onAnimationEnd'
-  | 'onAnimationIteration'
->;
+/** Props nativas de <button> (exceto `children`, redefinida abaixo). */
+type NativeButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'>;
 
 export interface GlassButtonProps<K extends MaterialKind = MaterialKind> extends NativeButtonProps {
   /** Material da superfície. @default 'glass' */
@@ -59,7 +48,10 @@ export interface GlassButtonProps<K extends MaterialKind = MaterialKind> extends
   fullWidth?: boolean;
   /** Brilho especular que segue o ponteiro. @default true em glass/liquid */
   glow?: boolean;
-  /** Escala ao pressionar (mola). `false` desativa. @default 0.97 */
+  /**
+   * Escala ao pressionar, animada por mola em CSS (`linear()`). `false` desativa.
+   * Anulada automaticamente com movimento reduzido. @default 0.97
+   */
   pressScale?: number | false;
   children?: ReactNode;
 }
@@ -74,7 +66,7 @@ function Spinner() {
 
 /**
  * Botão com materiais Glass, Liquid Glass, Neumorphic e Solid 3D.
- * Renderizado só com CSS + Motion (sem WebGL).
+ * 100% CSS — inclusive a mola de pressão (sem WebGL e sem biblioteca de animação).
  *
  * @example
  * <GlassButton tone="accent" leadingIcon={<Sparkles />}>Gerar</GlassButton>
@@ -104,8 +96,6 @@ export function GlassButton<K extends MaterialKind = 'glass'>({
   onPointerMove,
   ...rest
 }: GlassButtonProps<K>) {
-  const motion = useMotionPreferences();
-  const inactive = Boolean(disabled || loading);
   const glowEnabled = glow ?? (material === 'glass' || material === 'liquid');
 
   // Refração customizada por instância → filtro SVG próprio.
@@ -146,53 +136,52 @@ export function GlassButton<K extends MaterialKind = 'glass'>({
   const showLoadingText = loading && loadingText != null;
 
   return (
-    <LazyMotion features={domAnimation}>
-      <m.button
-        {...rest}
-        type={type}
-        disabled={disabled}
-        aria-disabled={loading || undefined}
-        aria-busy={loading || undefined}
-        className={cn('cx-surface cx-pressable cx-button', className)}
-        data-cx-material={material}
-        data-size={size}
-        data-shape={shape}
-        data-tone={tone}
-        data-glow={glowEnabled || undefined}
-        data-loading={loading || undefined}
-        data-loading-text={showLoadingText || undefined}
-        data-full-width={fullWidth || undefined}
-        style={
-          {
-            ...materialVars(material, materialOverrides),
-            ...(refraction !== undefined && { '--cx-liquid-filter': `url(#${filterId})` }),
-            ...style,
-          } as MotionStyle
-        }
-        whileTap={!inactive && !motion.reduce && pressScale ? { scale: pressScale } : undefined}
-        transition={motion.spring('snappy')}
-        onClick={handleClick}
-        onPointerMove={handlePointerMove}
-      >
-        {refraction !== undefined && <LiquidRefractionFilter id={filterId} scale={refraction} />}
-        {loading && <Spinner />}
-        {loading && <span className="cx-sr-only">{loadingLabel}</span>}
-        {leadingIcon != null && !showLoadingText && (
-          <span className="cx-button__icon" aria-hidden="true">
-            {leadingIcon}
-          </span>
-        )}
-        {showLoadingText ? (
-          <span className="cx-button__label">{loadingText}</span>
-        ) : (
-          children != null && <span className="cx-button__label">{children}</span>
-        )}
-        {trailingIcon != null && !showLoadingText && (
-          <span className="cx-button__icon" aria-hidden="true">
-            {trailingIcon}
-          </span>
-        )}
-      </m.button>
-    </LazyMotion>
+    <button
+      {...rest}
+      type={type}
+      disabled={disabled}
+      aria-disabled={loading || undefined}
+      aria-busy={loading || undefined}
+      className={joinClasses('cx-surface cx-pressable cx-button', className)}
+      data-cx-material={material}
+      data-size={size}
+      data-shape={shape}
+      data-tone={tone}
+      data-glow={glowEnabled || undefined}
+      data-loading={loading || undefined}
+      data-loading-text={showLoadingText || undefined}
+      data-full-width={fullWidth || undefined}
+      style={
+        {
+          ...materialVars(material, materialOverrides),
+          ...(refraction !== undefined && { '--cx-liquid-filter': `url(#${filterId})` }),
+          ...(pressScale !== 0.97 && {
+            '--cx-press-scale': String(pressScale === false ? 1 : pressScale),
+          }),
+          ...style,
+        } as CSSProperties
+      }
+      onClick={handleClick}
+      onPointerMove={handlePointerMove}
+    >
+      {refraction !== undefined && <LiquidRefractionFilter id={filterId} scale={refraction} />}
+      {loading && <Spinner />}
+      {loading && <span className="cx-sr-only">{loadingLabel}</span>}
+      {leadingIcon != null && !showLoadingText && (
+        <span className="cx-button__icon" aria-hidden="true">
+          {leadingIcon}
+        </span>
+      )}
+      {showLoadingText ? (
+        <span className="cx-button__label">{loadingText}</span>
+      ) : (
+        children != null && <span className="cx-button__label">{children}</span>
+      )}
+      {trailingIcon != null && !showLoadingText && (
+        <span className="cx-button__icon" aria-hidden="true">
+          {trailingIcon}
+        </span>
+      )}
+    </button>
   );
 }

@@ -5,7 +5,7 @@ export const glassButtonMeta: ComponentMeta = {
   slug: 'glass-button',
   category: 'Ações',
   description:
-    'Botão com materiais Glass, Liquid Glass, Neumorphic e Solid 3D. CSS puro + micro-interações com Motion — sem WebGL.',
+    'Botão com materiais Glass, Liquid Glass, Neumorphic e Solid 3D. 100% CSS, inclusive a mola de pressão (linear()) — sem WebGL e sem biblioteca de animação.',
   importPath: 'clexxus-3d-ui/glass-button',
   status: 'beta',
   usesWebGL: false,
@@ -106,7 +106,8 @@ export const glassButtonMeta: ComponentMeta = {
       name: 'pressScale',
       type: 'number | false',
       default: 0.97,
-      description: 'Escala ao pressionar (mola). Respeita movimento reduzido.',
+      description:
+        'Escala ao pressionar, com mola física em CSS (linear()). Anulada com movimento reduzido.',
       control: { type: 'number', min: 0.85, max: 1, step: 0.01 },
       group: 'Comportamento',
     },

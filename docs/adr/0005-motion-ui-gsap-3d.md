@@ -1,6 +1,6 @@
 # 0005 — Motion para UI, GSAP para 3D
 
-- **Status:** aceita
+- **Status:** substituída por [0012](0012-molas-css-linear.md) na parte de UI DOM (GSAP para 3D permanece)
 - **Data:** 2026-12
 
 ## Contexto

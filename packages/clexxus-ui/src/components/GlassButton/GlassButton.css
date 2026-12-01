@@ -17,6 +17,8 @@
     --cx-button-tone: var(--cx-fg);
     --cx-button-tone-fg: var(--cx-bg);
     --cx-button-hover: color-mix(in srgb, var(--cx-highlight) 8%, transparent);
+    /* Escala ao pressionar (mola CSS de .cx-pressable). */
+    --cx-press-scale: 0.97;
 
     appearance: none;
     margin: 0;

@@ -6,7 +6,7 @@ import { blur } from '../src/tokens/blur';
 import { borderWidth } from '../src/tokens/border';
 import { palette } from '../src/tokens/colors';
 import { depth, perspective, zIndex } from '../src/tokens/depth';
-import { duration, easing, toCssBezier } from '../src/tokens/motion';
+import { duration, easing, spring, springToLinear, toCssBezier } from '../src/tokens/motion';
 import { radius } from '../src/tokens/radius';
 import { elevation, shadowLayersToCss } from '../src/tokens/shadow';
 import { transparency } from '../src/tokens/transparency';
@@ -58,6 +58,8 @@ function tailwindInlineTheme(): string {
   lines.push(decl('--shadow-*', 'initial'));
   for (const level of ELEVATION_LEVELS)
     lines.push(decl(`--shadow-${level}`, `var(--cx-elevation-${level})`));
+  for (const k of Object.keys(spring))
+    lines.push(decl(`--ease-spring-${k}`, `var(--cx-spring-${k})`));
   return `@theme inline {\n${lines.join('\n')}\n}`;
 }
 
@@ -66,6 +68,14 @@ function staticVars(): string[] {
   lines.push(decl('--cx-motion-scale', 1, ''));
   for (const [k, v] of Object.entries(duration))
     lines.push(decl(`--cx-duration-${k}`, `${v}ms`, ''));
+  // Molas físicas como easing CSS linear() + tempo de acomodação.
+  for (const [k, s] of Object.entries(spring)) {
+    const { easing: curve, durationMs } = springToLinear(s);
+    lines.push(
+      decl(`--cx-spring-${k}`, curve, ''),
+      decl(`--cx-spring-${k}-duration`, `${durationMs}ms`, ''),
+    );
+  }
   for (const [k, v] of Object.entries(depth)) lines.push(decl(`--cx-depth-${k}`, px(v), ''));
   for (const [k, v] of Object.entries(perspective))
     lines.push(decl(`--cx-perspective-${k}`, px(v), ''));
@@ -99,6 +109,18 @@ export function generateTokensCss(): string {
     block("[data-cx-theme='dark']", [decl('color-scheme', 'dark', '')]),
     block("[data-cx-theme='light']", [decl('color-scheme', 'light', '')]),
     block(':root,\n  [data-cx-theme]', derivedVars()),
+    // Navegadores sem linear(): curva com ultrapassagem equivalente.
+    `  @supports not (transition-timing-function: linear(0, 1)) {\n${block(
+      ':root',
+      Object.keys(spring).map((k) =>
+        decl(
+          `--cx-spring-${k}`,
+          k === 'bouncy' || k === 'snappy' ? 'var(--cx-ease-overshoot)' : 'var(--cx-ease-out)',
+          '',
+        ),
+      ),
+      '    ',
+    )}\n  }`,
     `  @media (prefers-reduced-motion: reduce) {\n${block(':root', [decl('--cx-motion-scale', 0, '')], '    ')}\n  }`,
   ].join('\n\n');
 
@@ -130,6 +152,8 @@ export function generateTailwindThemeCss(): string {
     lines.push(decl(`--shadow-cx-${level}`, `var(--cx-elevation-${level})`));
   for (const k of Object.keys(easing))
     lines.push(decl(`--ease-cx-${kebab(k)}`, `var(--cx-ease-${kebab(k)})`));
+  for (const k of Object.keys(spring))
+    lines.push(decl(`--ease-cx-spring-${k}`, `var(--cx-spring-${k})`));
 
   const usage = `/*
  * Uso (Tailwind v4 do seu projeto):

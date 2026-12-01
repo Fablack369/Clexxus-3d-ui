@@ -6,6 +6,8 @@ import {
   elevation,
   palette,
   radius,
+  spring,
+  springToLinear,
   toCssBezier,
 } from 'clexxus-3d-ui/tokens';
 import type { CSSProperties } from 'react';
@@ -121,7 +123,7 @@ export default function TokensPage() {
       <Section
         id="movimento"
         title="Movimento"
-        description="Curvas compartilhadas por CSS, Motion e GSAP; durações multiplicadas pela velocidade global."
+        description="Curvas e molas compartilhadas por CSS, GSAP (e Motion, se o seu app usar); durações multiplicadas pela velocidade global."
       >
         <div className="grid gap-2.5">
           {Object.entries(easing).map(([name, curve]) => (
@@ -142,6 +144,37 @@ export default function TokensPage() {
               </span>
             </div>
           ))}
+        </div>
+        <div className="grid gap-2.5">
+          <h3 className="m-0 text-sm font-semibold">
+            Molas físicas em CSS puro (<code className="font-mono text-xs">--cx-spring-*</code>)
+          </h3>
+          {Object.entries(spring).map(([name, s]) => {
+            const { durationMs } = springToLinear(s);
+            return (
+              <div
+                key={name}
+                className="cx-surface grid grid-cols-[110px_1fr] items-center gap-4 rounded-cx-md px-4 py-3 sm:grid-cols-[110px_220px_1fr]"
+                data-cx-material="glass"
+              >
+                <span className="text-sm font-medium">{name}</span>
+                <code className="hidden font-mono text-[11px] text-cx-fg-muted sm:block">
+                  k={s.stiffness} c={s.damping} · {durationMs}ms
+                </code>
+                <span className="relative h-6 rounded-full bg-[color-mix(in_srgb,var(--cx-fg)_6%,transparent)]">
+                  <span
+                    className="absolute top-1 left-1 size-4 rounded-full bg-cx-accent-2 shadow-[0_0_14px_var(--cx-accent-2)] [animation:pg-travel_calc(var(--pg-dur)*var(--cx-motion-scale,1)*2.5)_var(--pg-ease)_infinite_alternate]"
+                    style={
+                      {
+                        '--pg-ease': `var(--cx-spring-${name})`,
+                        '--pg-dur': `var(--cx-spring-${name}-duration)`,
+                      } as CSSProperties
+                    }
+                  />
+                </span>
+              </div>
+            );
+          })}
         </div>
         <div className="grid gap-2">
           {Object.entries(duration).map(([name, ms]) => (

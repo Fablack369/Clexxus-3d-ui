@@ -1,4 +1,3 @@
-import { MotionConfig } from 'motion/react';
 import {
   useCallback,
   useEffect,
@@ -44,9 +43,12 @@ export interface ClexxusThemeProviderProps {
    */
   speed?: number;
   /**
-   * Política de movimento reduzido (mesma semântica do `MotionConfig` do Motion).
+   * Política de movimento reduzido.
    * - `user`: respeita a preferência do sistema (padrão)
    * - `always`: sempre reduz · `never`: nunca reduz
+   *
+   * Aplicada via `--cx-motion-scale` (CSS) e `useClexxusTheme().reducedMotion` (JS/3D).
+   * Se o seu app usa Motion, repasse: `<MotionConfig reducedMotion={...}>`.
    */
   reducedMotion?: 'user' | 'always' | 'never';
   /**
@@ -153,7 +155,7 @@ export function ClexxusThemeProvider({
   const content = (
     <ClexxusThemeContext.Provider value={value}>
       {refract && <LiquidRefractionFilter scale={resolved.materials.liquid.refraction} />}
-      <MotionConfig reducedMotion={reducedMotion}>{children}</MotionConfig>
+      {children}
     </ClexxusThemeContext.Provider>
   );
 

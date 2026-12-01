@@ -8,7 +8,14 @@ import { useClexxusTheme } from '../themes/useClexxusTheme';
 import type { SemanticColors } from '../themes/types';
 import { blur } from '../tokens/blur';
 import { palette } from '../tokens/colors';
-import { duration, easing, toCssBezier, type CubicBezier } from '../tokens/motion';
+import {
+  duration,
+  easing,
+  spring,
+  springToLinear,
+  toCssBezier,
+  type CubicBezier,
+} from '../tokens/motion';
 import { radius } from '../tokens/radius';
 import { elevation } from '../tokens/shadow';
 import { transparency } from '../tokens/transparency';
@@ -192,6 +199,35 @@ export function MotionDoc() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+      <div>
+        <h3>Molas em CSS puro (--cx-spring-*) · linear() gerado da física</h3>
+        <div style={{ display: 'grid', gap: 10 }}>
+          {Object.entries(spring).map(([name, s]) => {
+            const { durationMs } = springToLinear(s);
+            return (
+              <div key={name} className={`${card} cxd-row`} data-cx-material="glass">
+                <div style={{ width: 150 }}>
+                  <div className="cxd-label">{name}</div>
+                  <div className="cxd-meta">
+                    k={s.stiffness} c={s.damping} · {durationMs}ms
+                  </div>
+                </div>
+                <div className="cxd-track">
+                  <span
+                    className="cxd-dot"
+                    style={
+                      {
+                        '--cxd-ease': `var(--cx-spring-${name})`,
+                        animationDuration: `calc(var(--cx-spring-${name}-duration) * var(--cx-motion-scale, 1) * 2.5)`,
+                      } as CSSProperties
+                    }
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
       <div>

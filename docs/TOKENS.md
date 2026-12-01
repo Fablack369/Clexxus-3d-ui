@@ -14,19 +14,19 @@ Os arquivos em `generated/` são versionados e **nunca editados à mão**. Um te
 
 ## Tokens primitivos (`clexxus-3d-ui/tokens`)
 
-| Arquivo           | Token                                       | CSS                                                   | Tailwind (lib)        |
-| ----------------- | ------------------------------------------- | ----------------------------------------------------- | --------------------- |
-| `colors.ts`       | `palette`                                   | `--cx-color-{hue}-{step}`                             | `cx:bg-azure-400`     |
-| `radius.ts`       | `radius`                                    | `--cx-radius-{xs…full}`                               | `cx:rounded-lg`       |
-| `border.ts`       | `borderWidth`                               | `--cx-border-width-{…}`                               | —                     |
-| `blur.ts`         | `blur`                                      | `--cx-blur-{xs…2xl}`                                  | `cx:backdrop-blur-md` |
-| `transparency.ts` | `transparency`                              | `--cx-alpha-{faint…opaque}`                           | —                     |
-| `reflection.ts`   | `reflection`                                | (tema) `--cx-reflection`                              | —                     |
-| `shadow.ts`       | `elevation`, `shadow3d`                     | `--cx-elevation-{0…5}`                                | `cx:shadow-3`         |
-| `depth.ts`        | `depth`, `perspective`, `zIndex`            | `--cx-depth-*`, `--cx-perspective-*`, `--cx-z-*`      | —                     |
-| `motion.ts`       | `duration`, `easing`, `gsapEase`, `spring`  | `--cx-duration-*`, `--cx-ease-*`, `--cx-motion-scale` | `cx:ease-out`         |
-| `lighting.ts`     | `lightingPresets`                           | (tema) `--cx-light-angle`, `--cx-light-x/y`           | —                     |
-| `typography.ts`   | `fontFamily`, `fontWeight`, `letterSpacing` | `--cx-font-sans/mono`                                 | `cx:font-sans`        |
+| Arquivo           | Token                                                        | CSS                                                                               | Tailwind (lib)                         |
+| ----------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------- | -------------------------------------- |
+| `colors.ts`       | `palette`                                                    | `--cx-color-{hue}-{step}`                                                         | `cx:bg-azure-400`                      |
+| `radius.ts`       | `radius`                                                     | `--cx-radius-{xs…full}`                                                           | `cx:rounded-lg`                        |
+| `border.ts`       | `borderWidth`                                                | `--cx-border-width-{…}`                                                           | —                                      |
+| `blur.ts`         | `blur`                                                       | `--cx-blur-{xs…2xl}`                                                              | `cx:backdrop-blur-md`                  |
+| `transparency.ts` | `transparency`                                               | `--cx-alpha-{faint…opaque}`                                                       | —                                      |
+| `reflection.ts`   | `reflection`                                                 | (tema) `--cx-reflection`                                                          | —                                      |
+| `shadow.ts`       | `elevation`, `shadow3d`                                      | `--cx-elevation-{0…5}`                                                            | `cx:shadow-3`                          |
+| `depth.ts`        | `depth`, `perspective`, `zIndex`                             | `--cx-depth-*`, `--cx-perspective-*`, `--cx-z-*`                                  | —                                      |
+| `motion.ts`       | `duration`, `easing`, `gsapEase`, `spring`, `springToLinear` | `--cx-duration-*`, `--cx-ease-*`, `--cx-spring-*(-duration)`, `--cx-motion-scale` | `cx:ease-out`, `cx:ease-spring-snappy` |
+| `lighting.ts`     | `lightingPresets`                                            | (tema) `--cx-light-angle`, `--cx-light-x/y`                                       | —                                      |
+| `typography.ts`   | `fontFamily`, `fontWeight`, `letterSpacing`                  | `--cx-font-sans/mono`                                                             | `cx:font-sans`                         |
 
 ## Tokens de tema (`ClexxusTheme`)
 
@@ -40,6 +40,20 @@ Os arquivos em `generated/` são versionados e **nunca editados à mão**. Um te
 | `lighting`             | `--cx-light-angle`, `--cx-light-intensity` (+ dados 3D: key, rim, ambient)                                                                                                                                      |
 | `reflection`           | `--cx-reflection`                                                                                                                                                                                               |
 | `shadowStrength`       | `--cx-shadow-strength`                                                                                                                                                                                          |
+
+## Molas em CSS (`linear()`)
+
+Cada mola de `spring` (`snappy`, `smooth`, `bouncy`, `gentle`) é simulada no gerador e convertida em
+uma easing `linear()` + tempo de acomodação:
+
+```css
+transition: scale calc(var(--cx-spring-snappy-duration) * var(--cx-motion-scale, 1))
+  var(--cx-spring-snappy);
+```
+
+Navegadores sem `linear()` recebem uma `cubic-bezier` equivalente (via `@supports`). Em JS,
+`springToLinear(spring.snappy)` devolve `{ easing, durationMs }`. Os mesmos objetos `spring.*`
+continuam servindo ao Motion, se o seu app o usar.
 
 ## Direção da luz local
 

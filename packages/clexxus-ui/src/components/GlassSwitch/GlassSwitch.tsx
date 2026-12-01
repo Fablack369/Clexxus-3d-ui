@@ -1,5 +1,3 @@
-import { domAnimation, LazyMotion, type MotionStyle, type Variants } from 'motion/react';
-import * as m from 'motion/react-m';
 import {
   useEffect,
   useId,
@@ -8,10 +6,9 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { useMotionPreferences } from '../../animations/useMotionPreferences';
 import { useControllableState } from '../../hooks/useControllableState';
 import { materialVars, type MaterialKind, type MaterialOverrides } from '../../materials/surface';
-import { cn } from '../../utils/cn';
+import { joinClasses } from '../../utils/joinClasses';
 
 export type GlassSwitchSize = 'sm' | 'md' | 'lg';
 export type GlassSwitchTone = 'accent' | 'neutral' | 'success' | 'danger';
@@ -32,16 +29,7 @@ const PRESS_STRETCH = 0.24;
 
 type NativeButtonProps = Omit<
   ComponentPropsWithRef<'button'>,
-  | 'children'
-  | 'value'
-  | 'defaultValue'
-  | 'onChange'
-  | 'onDrag'
-  | 'onDragStart'
-  | 'onDragEnd'
-  | 'onAnimationStart'
-  | 'onAnimationEnd'
-  | 'onAnimationIteration'
+  'children' | 'value' | 'defaultValue' | 'onChange'
 >;
 
 export interface GlassSwitchProps<K extends MaterialKind = MaterialKind> extends NativeButtonProps {
@@ -77,7 +65,7 @@ export interface GlassSwitchProps<K extends MaterialKind = MaterialKind> extends
 
 /**
  * Interruptor (role="switch") com materiais Glass, Liquid Glass, Neumorphic e Solid 3D.
- * CSS + Motion; o polegar se move com mola e "estica" ao pressionar.
+ * 100% CSS: o polegar desliza com mola física (`linear()`) e "estica" ao pressionar.
  *
  * @example
  * <GlassSwitch label="Wi-Fi" defaultChecked />
@@ -110,7 +98,6 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
     defaultValue: defaultChecked,
     onChange: onCheckedChange,
   });
-  const motion = useMotionPreferences();
 
   const autoId = useId();
   const switchId = id ?? `cx-switch-${autoId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -119,13 +106,6 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
   const dims = SWITCH_SIZES[size];
   const travel = dims.width - TRACK_BORDER * 2 - dims.pad * 2 - dims.thumb;
   const stretch = Math.round(dims.thumb * PRESS_STRETCH);
-
-  const thumbVariants: Variants = {
-    off: { x: 0, width: dims.thumb },
-    on: { x: travel, width: dims.thumb },
-    pressedOff: { x: 0, width: dims.thumb + stretch },
-    pressedOn: { x: travel - stretch, width: dims.thumb + stretch },
-  };
 
   const ariaLabel = rest['aria-label'];
   const ariaLabelledBy = rest['aria-labelledby'];
@@ -149,6 +129,9 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
     '--cx-switch-thumb': `${dims.thumb}px`,
     '--cx-switch-pad': `${dims.pad}px`,
     '--cx-switch-fs': `${dims.fontSize}px`,
+    // Animação do polegar em CSS (mola linear()): deslocamento e esticada ao pressionar.
+    '--cx-switch-travel': `${travel}px`,
+    '--cx-switch-stretch': `${stretch}px`,
   } as CSSProperties;
 
   const hasField = label != null || description != null;
@@ -157,7 +140,7 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
     .join(' ');
 
   const control = (
-    <m.button
+    <button
       {...rest}
       id={switchId}
       type="button"
@@ -165,7 +148,7 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
       aria-checked={isOn}
       aria-describedby={describedBy || undefined}
       disabled={disabled}
-      className={cn('cx-surface cx-switch', !hasField && className)}
+      className={joinClasses('cx-surface cx-switch', !hasField && className)}
       data-cx-material={material}
       data-size={size}
       data-tone={tone}
@@ -175,20 +158,12 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
           ...(!hasField && sizeVars),
           ...materialVars(material, materialOverrides),
           ...(!hasField && style),
-        } as MotionStyle
+        } as CSSProperties
       }
-      initial={false}
-      animate={isOn ? 'on' : 'off'}
-      whileTap={!disabled && !motion.reduce ? (isOn ? 'pressedOn' : 'pressedOff') : undefined}
       onClick={handleClick}
     >
       <span className="cx-switch__fill" aria-hidden="true" />
-      <m.span
-        className="cx-switch__thumb"
-        aria-hidden="true"
-        variants={thumbVariants}
-        transition={motion.spring('snappy')}
-      >
+      <span className="cx-switch__thumb" aria-hidden="true">
         {icons?.on != null && (
           <span className="cx-switch__icon" data-icon="on">
             {icons.on}
@@ -199,8 +174,8 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
             {icons.off}
           </span>
         )}
-      </m.span>
-    </m.button>
+      </span>
+    </button>
   );
 
   const hiddenInput = name != null && isOn && !disabled && (
@@ -208,10 +183,10 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
   );
 
   return (
-    <LazyMotion features={domAnimation}>
+    <>
       {hasField ? (
         <div
-          className={cn('cx-switch-field', className)}
+          className={joinClasses('cx-switch-field', className)}
           style={{ ...sizeVars, ...style }}
           data-label-position={labelPosition}
           data-has-description={description != null || undefined}
@@ -239,6 +214,6 @@ export function GlassSwitch<K extends MaterialKind = 'glass'>({
           {hiddenInput}
         </>
       )}
-    </LazyMotion>
+    </>
   );
 }

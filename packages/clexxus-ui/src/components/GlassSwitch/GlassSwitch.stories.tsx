@@ -66,7 +66,7 @@ const meta = {
       description: {
         component:
           'Interruptor acessível (`role="switch"`) com quatro materiais, tons, três tamanhos, rótulo e descrição ' +
-          'associados, ícones no polegar e envio em formulários. Animação de mola via Motion. ' +
+          'associados, ícones no polegar e envio em formulários. Mola física em CSS puro (linear()). ' +
           'Importe individualmente: `import { GlassSwitch } from "clexxus-3d-ui/glass-switch"`.',
       },
     },

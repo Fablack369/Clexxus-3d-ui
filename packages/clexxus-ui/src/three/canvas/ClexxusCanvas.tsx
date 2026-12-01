@@ -4,7 +4,7 @@ import { useDeviceTier } from '../../hooks/useDeviceTier';
 import { useInViewport } from '../../hooks/useInViewport';
 import { usePageVisible } from '../../hooks/usePageVisible';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
-import { cn } from '../../utils/cn';
+import { joinClasses } from '../../utils/joinClasses';
 import { CanvasPoster } from './CanvasPoster';
 import type { CanvasImplProps } from './CanvasImpl';
 import type { CanvasQuality } from './quality';
@@ -97,7 +97,7 @@ export function ClexxusCanvas({
   return (
     <div
       ref={ref}
-      className={cn('cx-canvas', className)}
+      className={joinClasses('cx-canvas', className)}
       style={style}
       role="img"
       aria-label={label}

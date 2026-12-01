@@ -100,5 +100,9 @@
   --ease-cx-in-out: var(--cx-ease-in-out);
   --ease-cx-overshoot: var(--cx-ease-overshoot);
   --ease-cx-glide: var(--cx-ease-glide);
+  --ease-cx-spring-snappy: var(--cx-spring-snappy);
+  --ease-cx-spring-smooth: var(--cx-spring-smooth);
+  --ease-cx-spring-bouncy: var(--cx-spring-bouncy);
+  --ease-cx-spring-gentle: var(--cx-spring-gentle);
 }
 

@@ -9,7 +9,7 @@ Projetos devem importar componentes individualmente, com tipos corretos em qualq
 
 ## Decisão
 
-Vite Library Mode, ESM-only, `preserveModules`, `sideEffects` só para CSS. Entries derivados de `package.json#exports` (fonte única). `.d.ts` pós-processados com extensões `.js` (compatíveis com `bundler` e `node16/nodenext`). `check:exports` falha se algum export apontar para arquivo inexistente. Peers obrigatórios: react, react-dom, motion; opcionais: three, R3F, drei, gsap.
+Vite Library Mode, ESM-only, `preserveModules`, `sideEffects` só para CSS. Entries derivados de `package.json#exports` (fonte única). `.d.ts` pós-processados com extensões `.js` (compatíveis com `bundler` e `node16/nodenext`). `check:exports` falha se algum export apontar para arquivo inexistente. Peers obrigatórios: react, react-dom; opcionais: three, R3F, drei, gsap.
 
 ## Consequências
 

@@ -66,7 +66,7 @@ const meta = {
       description: {
         component:
           'Botão com quatro materiais (Glass, Liquid Glass, Neumorphic, Solid 3D), tons semânticos, ícones, ' +
-          'estados de carregamento e micro-interações com Motion. Sem WebGL. ' +
+          'estados de carregamento e micro-interações em CSS puro (mola via linear()). Sem WebGL. ' +
           'Importe individualmente: `import { GlassButton } from "clexxus-3d-ui/glass-button"`.',
       },
     },
