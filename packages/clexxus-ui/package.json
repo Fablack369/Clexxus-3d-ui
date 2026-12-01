@@ -3,13 +3,34 @@
   "version": "0.1.0",
   "description": "Clexxus 3D UI — biblioteca de componentes visuais (Glass, Liquid Glass, Neumorphism e 3D) para React.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fablack369/Clexxus-3d-ui.git",
+    "directory": "packages/clexxus-ui"
+  },
+  "homepage": "https://github.com/Fablack369/Clexxus-3d-ui#readme",
+  "keywords": [
+    "react",
+    "components",
+    "glassmorphism",
+    "liquid-glass",
+    "neumorphism",
+    "three",
+    "react-three-fiber",
+    "design-system",
+    "tailwind"
+  ],
   "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
   "sideEffects": [
     "**/*.css"
   ],
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -55,8 +76,11 @@
     },
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "pnpm run clean && pnpm run tokens && pnpm run build:js && pnpm run build:css && pnpm run check:exports",
+    "build": "pnpm run clean && pnpm run tokens && pnpm run build:js && pnpm run build:types-fix && pnpm run build:css && pnpm run check:exports",
     "build:js": "vite build",
     "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify && cp ./src/styles/generated/tailwind-theme.css ./dist/theme.css",
     "clean": "rm -rf dist",
@@ -67,7 +91,8 @@
     "build-storybook": "storybook build",
     "prepublishOnly": "pnpm run build",
     "tokens": "tsx scripts/build-tokens.ts",
-    "check:exports": "tsx scripts/check-exports.ts"
+    "check:exports": "tsx scripts/check-exports.ts",
+    "build:types-fix": "tsx scripts/fix-dts-extensions.ts"
   },
   "peerDependencies": {
     "@gsap/react": "^2.1.0",

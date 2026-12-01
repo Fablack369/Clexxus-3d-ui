@@ -10,7 +10,14 @@ import {
   type EasingToken,
 } from '../../tokens/motion';
 
-export type Tween3DVars = gsap.TweenVars & {
+// Tipos derivados da função (e não do namespace global `gsap`): assim o .d.ts publicado
+// importa 'gsap' explicitamente e funciona em projetos com skipLibCheck: false.
+type GsapTo = typeof gsap.to;
+export type Tween3DTarget = Parameters<GsapTo>[0];
+type GsapTweenVars = Parameters<GsapTo>[1];
+type GsapTween = ReturnType<GsapTo>;
+
+export type Tween3DVars = GsapTweenVars & {
   /** Duração por token (multiplicada pela velocidade global). @default 'slow' */
   durationToken?: DurationToken;
   /** Curva por token. @default 'glide' */
@@ -30,7 +37,7 @@ export type Tween3DVars = gsap.TweenVars & {
 export function useTween3D() {
   const invalidate = useThree((s) => s.invalidate);
   const { scale } = useMotionPreferences();
-  const active = useRef(new Set<gsap.core.Tween>());
+  const active = useRef(new Set<GsapTween>());
 
   useEffect(() => {
     const set = active.current;
@@ -42,7 +49,7 @@ export function useTween3D() {
 
   return useCallback(
     (
-      target: gsap.TweenTarget,
+      target: Tween3DTarget,
       { durationToken = 'slow', easeToken = 'glide', onUpdate, onComplete, ...vars }: Tween3DVars,
     ) => {
       const tween = gsap.to(target, {

@@ -1,0 +1,10 @@
+{
+  "name": "clexxus-consumer-fixture",
+  "private": true,
+  "type": "module",
+  "description": "Projeto consumidor usado por scripts/verify-package.mjs (fora do workspace pnpm).",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.nodenext.json"
+  }
+}

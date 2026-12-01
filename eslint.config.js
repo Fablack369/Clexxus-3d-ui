@@ -6,7 +6,13 @@ import storybook from 'eslint-plugin-storybook';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/storybook-static/**', '**/coverage/**', '**/node_modules/**'],
+    ignores: [
+      '**/dist/**',
+      '**/storybook-static/**',
+      '**/coverage/**',
+      '**/node_modules/**',
+      'tests/consumer/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

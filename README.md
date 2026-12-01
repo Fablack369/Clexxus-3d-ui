@@ -4,14 +4,15 @@ Biblioteca pessoal de componentes visuais para React — **Glassmorphism**, **Li
 **Neumorphism** e **componentes 3D** (Three.js / React Three Fiber) — guiada por um design
 system centralizado.
 
-> Status: **Etapa 6 — playground completo** concluída. Ver roadmap abaixo.
+> Status: **primeira entrega concluída** (v0.1.0). [![CI](https://github.com/Fablack369/Clexxus-3d-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/Fablack369/Clexxus-3d-ui/actions/workflows/ci.yml)
 
 ## Estrutura
 
 ```
 packages/clexxus-ui   → a biblioteca publicável (npm: clexxus-3d-ui) + Storybook
 apps/playground       → app de demonstração que consome a biblioteca como um projeto real
-docs/                 → arquitetura, tokens e ADRs
+tests/consumer        → projeto consumidor que valida o tarball publicado
+docs/                 → arquitetura, tokens, guia de componentes e ADRs
 ```
 
 ## Requisitos
@@ -31,6 +32,8 @@ docs/                 → arquitetura, tokens e ADRs
 | `pnpm test`            | testes (Vitest + Testing Library)                           |
 | `pnpm typecheck`       | checagem de tipos de todos os pacotes                       |
 | `pnpm lint` / `format` | ESLint / Prettier                                           |
+| `pnpm verify`          | lint + formato + tipos + testes + todos os builds           |
+| `pnpm verify:package`  | empacota e testa o tarball num projeto consumidor real      |
 
 Para validar o playground contra o pacote **compilado** (como um consumidor externo):
 `pnpm build:lib && pnpm --filter playground build:dist`.
@@ -40,7 +43,7 @@ Para validar o playground contra o pacote **compilado** (como um consumidor exte
 ```bash
 pnpm add clexxus-3d-ui motion
 # apenas para componentes 3D:
-pnpm add three @react-three/fiber @react-three/drei
+pnpm add three @react-three/fiber @react-three/drei gsap
 ```
 
 ```tsx
@@ -77,7 +80,13 @@ const Scene = lazy(() => import('./Scene')); // usa GlassShape, ClexxusMaterial,
 </ClexxusCanvas>;
 ```
 
-Detalhes dos tokens: [docs/TOKENS.md](docs/TOKENS.md).
+## Documentação
+
+- [Arquitetura](docs/ARCHITECTURE.md) — camadas, materiais, pipeline 3D, desempenho, distribuição
+- [Design tokens](docs/TOKENS.md)
+- [Como criar um componente](docs/CONTRIBUTING-COMPONENTS.md)
+- [Decisões de arquitetura (ADRs)](docs/adr/README.md)
+- [README do pacote (npm)](packages/clexxus-ui/README.md)
 
 ## Roadmap — primeira entrega
 
@@ -87,4 +96,4 @@ Detalhes dos tokens: [docs/TOKENS.md](docs/TOKENS.md).
 4. ✅ GlassSwitch (4 materiais, controlado/não controlado, label/descrição, ícones, formulários)
 5. ✅ Infraestrutura 3D (ClexxusCanvas sob demanda, qualidade por dispositivo, fallback CSS, luzes/ambiente/materiais do tema, GlassShape, useTween3D)
 6. ✅ Playground (menu por categorias, galeria, página por componente com controles gerados dos metadados, demos, código gerado, props, acessibilidade, tokens e laboratório de materiais)
-7. ⬜ Empacotamento validado + documentação de arquitetura
+7. ✅ Pacote validado (publint, Are The Types Wrong, consumidor real com tree-shaking), CI, arquitetura e ADRs

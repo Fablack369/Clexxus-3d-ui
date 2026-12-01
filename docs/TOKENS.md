@@ -41,6 +41,11 @@ Os arquivos em `generated/` são versionados e **nunca editados à mão**. Um te
 | `reflection`           | `--cx-reflection`                                                                                                                                                                                               |
 | `shadowStrength`       | `--cx-shadow-strength`                                                                                                                                                                                          |
 
+## Direção da luz local
+
+`--cx-light-x/y` são derivados no escopo do tema. Para mudar a luz só num trecho da página use
+`lightVars(ângulo)`, que define o ângulo **e** as componentes já calculadas.
+
 ## Regras
 
 1. Componentes consomem **somente** tokens semânticos/materiais (`--cx-accent`, `--cx-surface-*`), nunca a paleta.

@@ -22,7 +22,7 @@ export {
   type PhysicalMaterialOptions,
 } from './materials/createPhysicalMaterial';
 export { GlassShape, type GlassShapeKind, type GlassShapeProps } from './objects/GlassShape';
-export { useTween3D, type Tween3DVars } from './animation/useTween3D';
+export { useTween3D, type Tween3DTarget, type Tween3DVars } from './animation/useTween3D';
 
 // Conveniências (sem three.js) reexportadas para quem usa só este entry.
 export { useDeviceTier } from '../hooks/useDeviceTier';
