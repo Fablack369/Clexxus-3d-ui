@@ -1,0 +1,34 @@
+{
+  "name": "playground",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dist": "vite build --mode dist",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "clexxus-3d-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-three/drei": "~10.7.9",
+    "@react-three/fiber": "~9.8.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "~0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "gsap": "^3.15.1",
+    "motion": "^14.14.0",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "~0.187.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0"
+  }
+}

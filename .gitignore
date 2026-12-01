@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+coverage
+*.tsbuildinfo
+*.tgz
+.DS_Store
+.vite
+*.local
+.env
+.env.*
+!.env.example

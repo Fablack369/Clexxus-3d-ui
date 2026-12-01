@@ -1,0 +1,31 @@
+{
+  "name": "clexxus-3d-ui-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter clexxus-3d-ui build && pnpm --filter playground build",
+    "build:lib": "pnpm --filter clexxus-3d-ui build",
+    "storybook": "pnpm --filter clexxus-3d-ui storybook",
+    "build-storybook": "pnpm --filter clexxus-3d-ui build-storybook",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-storybook": "^10.6.10",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

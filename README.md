@@ -1,0 +1,58 @@
+# Clexxus 3D UI
+
+Biblioteca pessoal de componentes visuais para React — **Glassmorphism**, **Liquid Glass**,
+**Neumorphism** e **componentes 3D** (Three.js / React Three Fiber) — guiada por um design
+system centralizado.
+
+> Status: **Etapa 1 — estrutura e dependências** concluída. Ver roadmap abaixo.
+
+## Estrutura
+
+```
+packages/clexxus-ui   → a biblioteca publicável (npm: clexxus-3d-ui) + Storybook
+apps/playground       → app de demonstração que consome a biblioteca como um projeto real
+docs/                 → arquitetura, tokens e ADRs
+```
+
+## Requisitos
+
+- Node.js ≥ 20.19 (recomendado 22)
+- pnpm 10 (`corepack enable`)
+
+## Scripts (raiz)
+
+| Comando                | O que faz                                                   |
+| ---------------------- | ----------------------------------------------------------- |
+| `pnpm install`         | instala o workspace                                         |
+| `pnpm dev`             | playground em modo dev (usa o código-fonte da lib, com HMR) |
+| `pnpm storybook`       | Storybook em http://localhost:6006                          |
+| `pnpm build:lib`       | build da biblioteca (`packages/clexxus-ui/dist`)            |
+| `pnpm build`           | build da biblioteca + playground                            |
+| `pnpm test`            | testes (Vitest + Testing Library)                           |
+| `pnpm typecheck`       | checagem de tipos de todos os pacotes                       |
+| `pnpm lint` / `format` | ESLint / Prettier                                           |
+
+Para validar o playground contra o pacote **compilado** (como um consumidor externo):
+`pnpm build:lib && pnpm --filter playground build:dist`.
+
+## Uso em outro projeto
+
+```bash
+pnpm add clexxus-3d-ui motion
+# apenas para componentes 3D:
+pnpm add three @react-three/fiber @react-three/drei
+```
+
+```tsx
+import 'clexxus-3d-ui/styles.css';
+```
+
+## Roadmap — primeira entrega
+
+1. ✅ Estrutura, dependências, TypeScript, lint, testes, Storybook base, shell do playground
+2. ⬜ Design tokens, temas e presets de material
+3. ⬜ GlassButton
+4. ⬜ GlassSwitch
+5. ⬜ Infraestrutura 3D (NexusCanvas, detecção, fallback, materiais)
+6. ⬜ Playground completo
+7. ⬜ Empacotamento validado + documentação de arquitetura

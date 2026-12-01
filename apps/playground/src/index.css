@@ -1,0 +1,16 @@
+/* Tailwind do próprio playground (sem prefixo) — independente do CSS da biblioteca. */
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  background: #0b0f1a;
+  color: #e6e9f2;
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

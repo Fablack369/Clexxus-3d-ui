@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introdução" />
+
+# Clexxus 3D UI
+
+Biblioteca de componentes visuais para React: **Glassmorphism**, **Liquid Glass**,
+**Neumorphism** e **componentes 3D** (React Three Fiber), guiada por um design system
+centralizado.
+
+## Instalação
+
+```bash
+pnpm add clexxus-3d-ui motion
+# opcional, apenas para componentes 3D:
+pnpm add three @react-three/fiber @react-three/drei
+```
+
+```tsx
+import 'clexxus-3d-ui/styles.css';
+```
+
+## Princípios
+
+- **CSS primeiro** — Three.js só onde o 3D agrega de verdade.
+- **Tokens como fonte única** — cores, materiais, luz, sombra e movimento vêm do mesmo lugar.
+- **Importação individual** — cada componente tem seu próprio subpath.
+- **Desempenho e acessibilidade** — renderização sob demanda, fallbacks e `prefers-reduced-motion`.
