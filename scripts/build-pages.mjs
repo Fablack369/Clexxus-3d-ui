@@ -6,7 +6,7 @@
  * Caminhos relativos: funciona em qualquer subcaminho (ex.: /Clexxus-3d-ui/).
  */
 import { execSync } from 'node:child_process';
-import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -26,8 +26,7 @@ cpSync(join(root, 'apps/playground/dist'), site, { recursive: true });
 cpSync(join(root, 'packages/clexxus-ui/storybook-static'), join(site, 'storybook'), {
   recursive: true,
 });
-// Sem processamento Jekyll (arquivos que começam com "_" seriam ignorados).
-writeFileSync(join(site, '.nojekyll'), '');
+// O deploy via GitHub Actions publica o artefato como está (sem Jekyll): não há .nojekyll.
 
 if (!existsSync(join(site, 'index.html')) || !existsSync(join(site, 'storybook/index.html'))) {
   throw new Error('Site incompleto: faltam index.html do playground ou do Storybook');
