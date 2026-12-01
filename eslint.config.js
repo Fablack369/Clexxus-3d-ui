@@ -12,6 +12,7 @@ export default tseslint.config(
       '**/coverage/**',
       '**/node_modules/**',
       'tests/consumer/**',
+      '_site/**',
     ],
   },
   js.configs.recommended,
