@@ -4,7 +4,7 @@ Biblioteca pessoal de componentes visuais para React — **Glassmorphism**, **Li
 **Neumorphism** e **componentes 3D** (Three.js / React Three Fiber) — guiada por um design
 system centralizado.
 
-> Status: **Etapa 1 — estrutura e dependências** concluída. Ver roadmap abaixo.
+> Status: **Etapa 2 — design tokens e temas** concluída. Ver roadmap abaixo.
 
 ## Estrutura
 
@@ -45,12 +45,19 @@ pnpm add three @react-three/fiber @react-three/drei
 
 ```tsx
 import 'clexxus-3d-ui/styles.css';
+import { ClexxusThemeProvider } from 'clexxus-3d-ui';
+
+<ClexxusThemeProvider defaultTheme="system" scope="document">
+  <App />
+</ClexxusThemeProvider>;
 ```
+
+Detalhes dos tokens: [docs/TOKENS.md](docs/TOKENS.md).
 
 ## Roadmap — primeira entrega
 
 1. ✅ Estrutura, dependências, TypeScript, lint, testes, Storybook base, shell do playground
-2. ⬜ Design tokens, temas e presets de material
+2. ✅ Design tokens, temas (dark/light/custom), materiais (Glass, Liquid, Neumorphic, Solid) e ThemeProvider
 3. ⬜ GlassButton
 4. ⬜ GlassSwitch
 5. ⬜ Infraestrutura 3D (NexusCanvas, detecção, fallback, materiais)

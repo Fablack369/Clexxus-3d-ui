@@ -1,0 +1,250 @@
+/*
+ * Materiais de superfície — receitas visuais.
+ *
+ * Uso:  <div class="cx-surface" data-cx-material="glass|liquid|neumorphic|solid">
+ *
+ * Cada material define o mesmo contrato de variáveis --cx-surface-*; `.cx-surface` as aplica.
+ * Os parâmetros (--cx-glass-blur, --cx-neu-distance...) vêm do tema e podem ser
+ * sobrescritos por instância via `materialVars()`.
+ *
+ * Sombras normal/pressionada têm a mesma estrutura de camadas para que a transição
+ * seja interpolada suavemente (inclusive neumorphism outset → inset).
+ */
+@layer components {
+  [data-cx-root] {
+    display: contents;
+  }
+
+  /* ---------------------------------------------------------------- base */
+  .cx-surface {
+    --cx-surface-bg: var(--cx-bg-elevated);
+    --cx-surface-fg: var(--cx-fg);
+    --cx-surface-border: var(--cx-border);
+    --cx-surface-backdrop: none;
+    --cx-surface-highlight: linear-gradient(transparent, transparent);
+    --cx-surface-shadow: var(--cx-elevation-1);
+    --cx-surface-shadow-pressed: var(--cx-elevation-1);
+    --cx-surface-press-offset: 0px;
+
+    position: relative;
+    isolation: isolate;
+    color: var(--cx-surface-fg);
+    background: var(--cx-surface-highlight), var(--cx-surface-bg);
+    border: var(--cx-border-width-thin) solid var(--cx-surface-border);
+    box-shadow: var(--cx-surface-shadow);
+    -webkit-backdrop-filter: var(--cx-surface-backdrop);
+    backdrop-filter: var(--cx-surface-backdrop);
+  }
+
+  /* --------------------------------------------------------------- glass */
+  [data-cx-material='glass'] {
+    --_cx-hl: color-mix(
+      in srgb,
+      var(--cx-highlight) calc(var(--cx-glass-highlight) * 100%),
+      transparent
+    );
+    --_cx-drop: color-mix(
+      in srgb,
+      var(--cx-shade) calc(var(--cx-glass-shadow-opacity) * 100%),
+      transparent
+    );
+
+    --cx-surface-bg: color-mix(
+      in srgb,
+      var(--cx-glass-tint) calc(var(--cx-glass-opacity) * 100%),
+      transparent
+    );
+    --cx-surface-fg: var(--cx-fg);
+    --cx-surface-border: color-mix(
+      in srgb,
+      var(--cx-highlight) calc(var(--cx-glass-border-opacity) * 100%),
+      transparent
+    );
+    --cx-surface-backdrop: blur(var(--cx-glass-blur)) saturate(var(--cx-glass-saturate));
+    --cx-surface-highlight: linear-gradient(
+      var(--cx-light-angle),
+      color-mix(
+          in srgb,
+          var(--cx-highlight) calc(var(--cx-glass-highlight) * var(--cx-reflection) * 60%),
+          transparent
+        )
+        0%,
+      transparent 55%
+    );
+    --cx-surface-shadow:
+      inset calc(var(--cx-light-x) * 1px) calc(var(--cx-light-y) * 1.2px) 0 0 var(--_cx-hl),
+      calc(var(--cx-light-x) * 6px) calc(var(--cx-light-y) * 16px) 36px -12px var(--_cx-drop);
+    --cx-surface-shadow-pressed:
+      inset calc(var(--cx-light-x) * 0.6px) calc(var(--cx-light-y) * 0.6px) 0 0 var(--_cx-hl),
+      calc(var(--cx-light-x) * 2px) calc(var(--cx-light-y) * 4px) 12px -6px var(--_cx-drop);
+  }
+
+  /* -------------------------------------------------------- liquid glass */
+  [data-cx-material='liquid'] {
+    --_cx-hl: color-mix(
+      in srgb,
+      var(--cx-highlight) calc(var(--cx-liquid-highlight) * 100%),
+      transparent
+    );
+    --_cx-hl-soft: color-mix(
+      in srgb,
+      var(--cx-highlight) calc(var(--cx-liquid-highlight) * 35%),
+      transparent
+    );
+    --_cx-drop: color-mix(
+      in srgb,
+      var(--cx-shade) calc(var(--cx-liquid-shadow-opacity) * 100%),
+      transparent
+    );
+
+    --cx-surface-bg: color-mix(
+      in srgb,
+      var(--cx-liquid-tint) calc(var(--cx-liquid-opacity) * 100%),
+      transparent
+    );
+    --cx-surface-fg: var(--cx-fg);
+    --cx-surface-border: color-mix(
+      in srgb,
+      var(--cx-highlight) calc(var(--cx-liquid-border-opacity) * 100%),
+      transparent
+    );
+    --cx-surface-backdrop: blur(var(--cx-liquid-blur)) saturate(var(--cx-liquid-saturate))
+      brightness(1.04);
+    /* Brilho na borda de entrada da luz e reflexo fraco na borda oposta (efeito lente). */
+    --cx-surface-highlight: linear-gradient(
+      var(--cx-light-angle),
+      color-mix(
+          in srgb,
+          var(--cx-highlight) calc(var(--cx-liquid-highlight) * var(--cx-reflection) * 70%),
+          transparent
+        )
+        0%,
+      transparent 32%,
+      transparent 72%,
+      color-mix(
+          in srgb,
+          var(--cx-highlight) calc(var(--cx-liquid-highlight) * var(--cx-reflection) * 30%),
+          transparent
+        )
+        100%
+    );
+    --cx-surface-shadow:
+      inset calc(var(--cx-light-x) * 1.5px) calc(var(--cx-light-y) * 1.5px) 0.5px -0.5px
+        var(--_cx-hl),
+      inset calc(var(--cx-light-x) * -1px) calc(var(--cx-light-y) * -1px) 0.5px -0.5px
+        var(--_cx-hl-soft),
+      inset 0 0 var(--cx-liquid-bezel) 0 var(--_cx-hl-soft),
+      calc(var(--cx-light-x) * 6px) calc(var(--cx-light-y) * 14px) 32px -10px var(--_cx-drop);
+    --cx-surface-shadow-pressed:
+      inset calc(var(--cx-light-x) * 1px) calc(var(--cx-light-y) * 1px) 0.5px -0.5px var(--_cx-hl),
+      inset calc(var(--cx-light-x) * -0.5px) calc(var(--cx-light-y) * -0.5px) 0.5px -0.5px
+        var(--_cx-hl-soft),
+      inset 0 0 calc(var(--cx-liquid-bezel) * 1.6) 0 var(--_cx-hl-soft),
+      calc(var(--cx-light-x) * 2px) calc(var(--cx-light-y) * 4px) 12px -6px var(--_cx-drop);
+  }
+
+  /* ---------------------------------------------------------- neumorphic */
+  [data-cx-material='neumorphic'] {
+    --_cx-nx: calc(var(--cx-light-x) * var(--cx-neu-distance));
+    --_cx-ny: calc(var(--cx-light-y) * var(--cx-neu-distance));
+    --_cx-dark: color-mix(
+      in srgb,
+      var(--cx-neu-dark) calc(var(--cx-neu-intensity) * 100%),
+      transparent
+    );
+    --_cx-light: color-mix(
+      in srgb,
+      var(--cx-neu-light) calc(var(--cx-neu-intensity) * 100%),
+      transparent
+    );
+
+    --cx-surface-bg: var(--cx-neu-base);
+    --cx-surface-fg: var(--cx-fg);
+    --cx-surface-border: color-mix(in srgb, var(--cx-neu-light) 35%, transparent);
+    --cx-surface-highlight: linear-gradient(
+      var(--cx-light-angle),
+      color-mix(in srgb, var(--cx-neu-light) 30%, transparent),
+      color-mix(in srgb, var(--cx-neu-dark) 10%, transparent)
+    );
+    --cx-surface-shadow:
+      var(--_cx-nx) var(--_cx-ny) var(--cx-neu-blur) 0 var(--_cx-dark),
+      calc(var(--_cx-nx) * -1) calc(var(--_cx-ny) * -1) var(--cx-neu-blur) 0 var(--_cx-light),
+      inset 0 0 0 0 transparent, inset 0 0 0 0 transparent;
+    --cx-surface-shadow-pressed:
+      0 0 0 0 transparent, 0 0 0 0 transparent,
+      inset var(--_cx-nx) var(--_cx-ny) calc(var(--cx-neu-blur) * 0.6) 0 var(--_cx-dark),
+      inset calc(var(--_cx-nx) * -1) calc(var(--_cx-ny) * -1) calc(var(--cx-neu-blur) * 0.6) 0
+        var(--_cx-light);
+  }
+
+  /* ----------------------------------------------------------- solid 3D */
+  [data-cx-material='solid'] {
+    --_cx-edge: color-mix(in srgb, var(--cx-solid-tone) 62%, var(--cx-shade));
+    --_cx-bevel: color-mix(in srgb, #fff calc(var(--cx-solid-bevel) * 100%), transparent);
+    --_cx-drop: color-mix(
+      in srgb,
+      var(--cx-shade) calc(45% * var(--cx-shadow-strength, 1)),
+      transparent
+    );
+
+    --cx-surface-bg: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--cx-solid-tone), #fff calc(var(--cx-solid-gloss) * 30%)),
+      var(--cx-solid-tone)
+    );
+    --cx-surface-fg: var(--cx-accent-fg);
+    --cx-surface-border: color-mix(in srgb, var(--cx-solid-tone) 78%, var(--cx-shade));
+    --cx-surface-highlight: linear-gradient(
+      180deg,
+      color-mix(in srgb, #fff calc(var(--cx-solid-gloss) * 45%), transparent) 0%,
+      transparent 50%
+    );
+    --cx-surface-shadow:
+      inset 0 1px 0 0 var(--_cx-bevel), 0 var(--cx-solid-depth) 0 0 var(--_cx-edge),
+      0 calc(var(--cx-solid-depth) + 6px) 18px -6px var(--_cx-drop);
+    --cx-surface-shadow-pressed:
+      inset 0 1px 0 0 var(--_cx-bevel), 0 0 0 0 var(--_cx-edge), 0 2px 6px -3px var(--_cx-drop);
+    --cx-surface-press-offset: var(--cx-solid-depth);
+  }
+
+  /* ------------------------------------------------- interação (opcional) */
+  .cx-pressable {
+    transition-property: box-shadow, transform, background, border-color, color, opacity;
+    transition-duration: calc(var(--cx-duration-fast) * var(--cx-motion-scale, 1));
+    transition-timing-function: var(--cx-ease-standard);
+  }
+
+  .cx-pressable:active:not(:disabled, [aria-disabled='true']),
+  .cx-pressable[data-pressed] {
+    box-shadow: var(--cx-surface-shadow-pressed);
+    transform: translateY(var(--cx-surface-press-offset));
+  }
+
+  /* ------------------------------------------------------------ fallbacks */
+
+  /* Navegadores sem backdrop-filter: vidro vira superfície translúcida mais densa. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-cx-material='glass'],
+    [data-cx-material='liquid'] {
+      --cx-surface-bg: color-mix(in srgb, var(--cx-bg-elevated) 88%, transparent);
+    }
+  }
+
+  /* Usuário pediu menos transparência. */
+  @media (prefers-reduced-transparency: reduce) {
+    [data-cx-material='glass'],
+    [data-cx-material='liquid'] {
+      --cx-surface-bg: var(--cx-bg-elevated);
+      --cx-surface-backdrop: none;
+    }
+  }
+
+  /* Modo de alto contraste do sistema. */
+  @media (forced-colors: active) {
+    .cx-surface {
+      border-color: CanvasText;
+      box-shadow: none;
+      background: Canvas;
+    }
+  }
+}

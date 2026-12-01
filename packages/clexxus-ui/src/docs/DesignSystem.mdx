@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Design System/Visão geral" />
+
+# Design System
+
+Tudo no Clexxus nasce de **uma única fonte de verdade em TypeScript**, que alimenta CSS, Tailwind,
+Motion, GSAP e three.js.
+
+```
+src/tokens/*.ts   → escalas primitivas (raio, desfoque, elevação, movimento, luz...)
+src/themes/*.ts   → valores semânticos por tema (cores, materiais, iluminação, reflexo)
+        │
+        ├─ pnpm tokens → src/styles/generated/tokens.css      (variáveis --cx-*)
+        │              → src/styles/generated/tailwind-theme.css (clexxus-3d-ui/theme.css)
+        ├─ ClexxusThemeProvider → temas customizados em runtime (variáveis inline)
+        └─ useClexxusTheme()    → objeto do tema para 3D / GSAP / canvas
+```
+
+## Camadas
+
+| Camada         | Exemplos                                          | Muda com o tema? |
+| -------------- | ------------------------------------------------- | ---------------- |
+| **Primitivos** | `--cx-radius-lg`, `--cx-blur-md`, `--cx-ease-out` | não              |
+| **Semânticos** | `--cx-accent`, `--cx-fg-muted`, `--cx-shade`      | sim              |
+| **Materiais**  | `--cx-glass-blur`, `--cx-neu-distance`            | sim              |
+| **Superfície** | `--cx-surface-bg`, `--cx-surface-shadow`          | por elemento     |
+
+## Tema
+
+```tsx
+import { ClexxusThemeProvider, createTheme, lightTheme } from 'clexxus-3d-ui';
+import 'clexxus-3d-ui/styles.css';
+
+// 'dark' | 'light' | 'system' | tema customizado
+<ClexxusThemeProvider defaultTheme="system" scope="document">
+  <App />
+</ClexxusThemeProvider>;
+
+const brand = createTheme({
+  name: 'brand',
+  colors: { accent: '#ff5c8a' },
+  materials: { glass: { blur: 28, opacity: 0.12 } },
+});
+<ClexxusThemeProvider theme={brand}>…</ClexxusThemeProvider>;
+```
+
+Props úteis do provider: `speed` (multiplica todas as durações), `reducedMotion`
+(`'user' | 'always' | 'never'`) e `scope` (`'local'` para temas aninhados, `'document'` para o `<html>`).
+
+## Materiais
+
+Quatro materiais compartilham o mesmo contrato de superfície:
+
+```html
+<div class="cx-surface cx-pressable" data-cx-material="glass | liquid | neumorphic | solid">…</div>
+```
+
+Variações por instância, sem criar CSS novo:
+
+```tsx
+import { materialVars } from 'clexxus-3d-ui';
+
+<div
+  className="cx-surface"
+  data-cx-material="glass"
+  style={materialVars('glass', { blur: 32, tint: '#7dd3fc' })}
+/>;
+```
+
+A **luz** é única: `--cx-light-angle` orienta o brilho especular do vidro, as sombras do neumorphism e
+o key light das cenas 3D. Experimente em **Design System → Materiais → Laboratório**.
+
+## Tailwind no seu projeto (opcional)
+
+```css
+@import 'tailwindcss';
+@import 'clexxus-3d-ui/theme.css';
+```
+
+Disponibiliza `bg-cx-accent`, `text-cx-fg-muted`, `rounded-cx-lg`, `shadow-cx-3`, `ease-cx-out`…
+
+## Fallbacks
+
+- Sem `backdrop-filter` → vidro vira superfície translúcida densa.
+- `prefers-reduced-transparency` → superfícies opacas.
+- `prefers-reduced-motion` → `--cx-motion-scale: 0` (animações instantâneas).
+- `forced-colors` → cores do sistema, sem sombras.

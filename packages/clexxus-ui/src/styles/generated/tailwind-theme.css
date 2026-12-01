@@ -1,0 +1,103 @@
+/*
+ * ⚠️  ARQUIVO GERADO — não edite manualmente.
+ * Fonte: src/tokens/*.ts e src/themes/*.ts · Gerador: scripts/build-tokens.ts (pnpm tokens)
+ */
+
+/*
+ * Uso (Tailwind v4 do seu projeto):
+ *   @import 'tailwindcss';
+ *   @import 'clexxus-3d-ui/theme.css';
+ * e importe 'clexxus-3d-ui/styles.css' na aplicação.
+ * Classes disponíveis: bg-cx-accent, text-cx-fg-muted, rounded-cx-lg, shadow-cx-3, ease-cx-out...
+ */
+
+@theme inline {
+  --color-cx-bg: var(--cx-bg);
+  --color-cx-bg-elevated: var(--cx-bg-elevated);
+  --color-cx-fg: var(--cx-fg);
+  --color-cx-fg-muted: var(--cx-fg-muted);
+  --color-cx-fg-subtle: var(--cx-fg-subtle);
+  --color-cx-border: var(--cx-border);
+  --color-cx-border-strong: var(--cx-border-strong);
+  --color-cx-accent: var(--cx-accent);
+  --color-cx-accent-fg: var(--cx-accent-fg);
+  --color-cx-accent-2: var(--cx-accent-2);
+  --color-cx-focus: var(--cx-focus);
+  --color-cx-success: var(--cx-success);
+  --color-cx-warning: var(--cx-warning);
+  --color-cx-danger: var(--cx-danger);
+  --color-cx-highlight: var(--cx-highlight);
+  --color-cx-shade: var(--cx-shade);
+  --color-cx-neutral-50: var(--cx-color-neutral-50);
+  --color-cx-neutral-100: var(--cx-color-neutral-100);
+  --color-cx-neutral-200: var(--cx-color-neutral-200);
+  --color-cx-neutral-300: var(--cx-color-neutral-300);
+  --color-cx-neutral-400: var(--cx-color-neutral-400);
+  --color-cx-neutral-500: var(--cx-color-neutral-500);
+  --color-cx-neutral-600: var(--cx-color-neutral-600);
+  --color-cx-neutral-700: var(--cx-color-neutral-700);
+  --color-cx-neutral-800: var(--cx-color-neutral-800);
+  --color-cx-neutral-900: var(--cx-color-neutral-900);
+  --color-cx-neutral-950: var(--cx-color-neutral-950);
+  --color-cx-azure-100: var(--cx-color-azure-100);
+  --color-cx-azure-200: var(--cx-color-azure-200);
+  --color-cx-azure-300: var(--cx-color-azure-300);
+  --color-cx-azure-400: var(--cx-color-azure-400);
+  --color-cx-azure-500: var(--cx-color-azure-500);
+  --color-cx-azure-600: var(--cx-color-azure-600);
+  --color-cx-azure-700: var(--cx-color-azure-700);
+  --color-cx-azure-800: var(--cx-color-azure-800);
+  --color-cx-azure-900: var(--cx-color-azure-900);
+  --color-cx-violet-100: var(--cx-color-violet-100);
+  --color-cx-violet-200: var(--cx-color-violet-200);
+  --color-cx-violet-300: var(--cx-color-violet-300);
+  --color-cx-violet-400: var(--cx-color-violet-400);
+  --color-cx-violet-500: var(--cx-color-violet-500);
+  --color-cx-violet-600: var(--cx-color-violet-600);
+  --color-cx-violet-700: var(--cx-color-violet-700);
+  --color-cx-violet-800: var(--cx-color-violet-800);
+  --color-cx-violet-900: var(--cx-color-violet-900);
+  --color-cx-emerald-300: var(--cx-color-emerald-300);
+  --color-cx-emerald-400: var(--cx-color-emerald-400);
+  --color-cx-emerald-500: var(--cx-color-emerald-500);
+  --color-cx-emerald-600: var(--cx-color-emerald-600);
+  --color-cx-emerald-700: var(--cx-color-emerald-700);
+  --color-cx-amber-300: var(--cx-color-amber-300);
+  --color-cx-amber-400: var(--cx-color-amber-400);
+  --color-cx-amber-500: var(--cx-color-amber-500);
+  --color-cx-amber-600: var(--cx-color-amber-600);
+  --color-cx-amber-700: var(--cx-color-amber-700);
+  --color-cx-rose-300: var(--cx-color-rose-300);
+  --color-cx-rose-400: var(--cx-color-rose-400);
+  --color-cx-rose-500: var(--cx-color-rose-500);
+  --color-cx-rose-600: var(--cx-color-rose-600);
+  --color-cx-rose-700: var(--cx-color-rose-700);
+  --radius-cx-none: var(--cx-radius-none);
+  --radius-cx-xs: var(--cx-radius-xs);
+  --radius-cx-sm: var(--cx-radius-sm);
+  --radius-cx-md: var(--cx-radius-md);
+  --radius-cx-lg: var(--cx-radius-lg);
+  --radius-cx-xl: var(--cx-radius-xl);
+  --radius-cx-2xl: var(--cx-radius-2xl);
+  --radius-cx-full: var(--cx-radius-full);
+  --blur-cx-none: var(--cx-blur-none);
+  --blur-cx-xs: var(--cx-blur-xs);
+  --blur-cx-sm: var(--cx-blur-sm);
+  --blur-cx-md: var(--cx-blur-md);
+  --blur-cx-lg: var(--cx-blur-lg);
+  --blur-cx-xl: var(--cx-blur-xl);
+  --blur-cx-2xl: var(--cx-blur-2xl);
+  --shadow-cx-0: var(--cx-elevation-0);
+  --shadow-cx-1: var(--cx-elevation-1);
+  --shadow-cx-2: var(--cx-elevation-2);
+  --shadow-cx-3: var(--cx-elevation-3);
+  --shadow-cx-4: var(--cx-elevation-4);
+  --shadow-cx-5: var(--cx-elevation-5);
+  --ease-cx-standard: var(--cx-ease-standard);
+  --ease-cx-out: var(--cx-ease-out);
+  --ease-cx-in: var(--cx-ease-in);
+  --ease-cx-in-out: var(--cx-ease-in-out);
+  --ease-cx-overshoot: var(--cx-ease-overshoot);
+  --ease-cx-glide: var(--cx-ease-glide);
+}
+

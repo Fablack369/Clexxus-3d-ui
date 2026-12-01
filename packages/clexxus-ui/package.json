@@ -34,19 +34,24 @@
       "clexxus-source": "./src/styles/index.css",
       "default": "./dist/styles.css"
     },
+    "./theme.css": {
+      "clexxus-source": "./src/styles/generated/tailwind-theme.css",
+      "default": "./dist/theme.css"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm run clean && pnpm run build:js && pnpm run build:css",
+    "build": "pnpm run clean && pnpm run tokens && pnpm run build:js && pnpm run build:css",
     "build:js": "vite build",
-    "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify",
+    "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify && cp ./src/styles/generated/tailwind-theme.css ./dist/theme.css",
     "clean": "rm -rf dist",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "tokens": "tsx scripts/build-tokens.ts"
   },
   "peerDependencies": {
     "@gsap/react": "^2.1.0",
@@ -107,6 +112,7 @@
     "storybook": "^10.6.10",
     "tailwindcss": "^4.3.5",
     "three": "~0.187.0",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2",

@@ -1,0 +1,88 @@
+/* Palco das stories (apenas Storybook — não publicado). */
+.sb-stage {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--cx-bg);
+  color: var(--cx-fg);
+  font-family: var(--cx-font-sans);
+}
+
+.sb-stage[data-docs] {
+  min-height: 240px;
+  border-radius: 12px;
+}
+
+.sb-stage__content {
+  position: relative;
+  z-index: 1;
+  padding: 48px 32px;
+}
+
+.sb-stage[data-centered] .sb-stage__content {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  box-sizing: border-box;
+}
+
+.sb-stage__art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sb-stage__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.9;
+}
+
+.sb-stage__blob--a {
+  width: 42vmax;
+  height: 42vmax;
+  left: -8vmax;
+  top: -12vmax;
+  background: radial-gradient(circle at 40% 40%, var(--cx-accent), transparent 62%);
+}
+
+.sb-stage__blob--b {
+  width: 36vmax;
+  height: 36vmax;
+  right: -6vmax;
+  bottom: -14vmax;
+  background: radial-gradient(circle at 50% 50%, var(--cx-accent-2), transparent 64%);
+}
+
+.sb-stage__blob--c {
+  width: 26vmax;
+  height: 18vmax;
+  left: 34%;
+  top: 30%;
+  background: radial-gradient(ellipse, #f472b6 0%, transparent 66%);
+  opacity: 0.5;
+}
+
+/* Linhas finas: tornam o desfoque e a refração visíveis. */
+.sb-stage__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--cx-fg) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--cx-fg) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+[data-cx-theme='light'] .sb-stage__blob {
+  opacity: 0.55;
+}

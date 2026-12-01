@@ -1,0 +1,273 @@
+/*
+ * ⚠️  ARQUIVO GERADO — não edite manualmente.
+ * Fonte: src/tokens/*.ts e src/themes/*.ts · Gerador: scripts/build-tokens.ts (pnpm tokens)
+ */
+
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-neutral-50: #f4f6fb;
+  --color-neutral-100: #e9edf5;
+  --color-neutral-200: #d5dbe7;
+  --color-neutral-300: #b4bdcf;
+  --color-neutral-400: #8a95ab;
+  --color-neutral-500: #646f86;
+  --color-neutral-600: #4a5368;
+  --color-neutral-700: #353c4e;
+  --color-neutral-800: #222838;
+  --color-neutral-900: #141926;
+  --color-neutral-950: #0a0d16;
+  --color-azure-100: #e0f2ff;
+  --color-azure-200: #bfe4ff;
+  --color-azure-300: #8fd3ff;
+  --color-azure-400: #5cbcff;
+  --color-azure-500: #2f9bff;
+  --color-azure-600: #1a7ae6;
+  --color-azure-700: #155fb8;
+  --color-azure-800: #134a8c;
+  --color-azure-900: #0f3563;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-full: 9999px;
+  --blur-*: initial;
+  --blur-none: 0px;
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --blur-xl: 40px;
+  --blur-2xl: 64px;
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-bg: var(--cx-bg);
+  --color-bg-elevated: var(--cx-bg-elevated);
+  --color-fg: var(--cx-fg);
+  --color-fg-muted: var(--cx-fg-muted);
+  --color-fg-subtle: var(--cx-fg-subtle);
+  --color-border: var(--cx-border);
+  --color-border-strong: var(--cx-border-strong);
+  --color-accent: var(--cx-accent);
+  --color-accent-fg: var(--cx-accent-fg);
+  --color-accent-2: var(--cx-accent-2);
+  --color-focus: var(--cx-focus);
+  --color-success: var(--cx-success);
+  --color-warning: var(--cx-warning);
+  --color-danger: var(--cx-danger);
+  --color-highlight: var(--cx-highlight);
+  --color-shade: var(--cx-shade);
+  --shadow-*: initial;
+  --shadow-0: var(--cx-elevation-0);
+  --shadow-1: var(--cx-elevation-1);
+  --shadow-2: var(--cx-elevation-2);
+  --shadow-3: var(--cx-elevation-3);
+  --shadow-4: var(--cx-elevation-4);
+  --shadow-5: var(--cx-elevation-5);
+}
+
+@layer theme {
+  :root {
+  --cx-motion-scale: 1;
+  --cx-duration-instant: 80ms;
+  --cx-duration-fast: 150ms;
+  --cx-duration-base: 240ms;
+  --cx-duration-slow: 400ms;
+  --cx-duration-slower: 640ms;
+  --cx-duration-ambient: 1200ms;
+  --cx-depth-flat: 0px;
+  --cx-depth-raised: 2px;
+  --cx-depth-floating: 8px;
+  --cx-depth-elevated: 16px;
+  --cx-depth-overlay: 32px;
+  --cx-perspective-near: 600px;
+  --cx-perspective-base: 1000px;
+  --cx-perspective-far: 1600px;
+  --cx-border-width-none: 0px;
+  --cx-border-width-hairline: 0.5px;
+  --cx-border-width-thin: 1px;
+  --cx-border-width-medium: 1.5px;
+  --cx-border-width-thick: 2px;
+  --cx-alpha-clear: 0;
+  --cx-alpha-faint: 0.04;
+  --cx-alpha-subtle: 0.08;
+  --cx-alpha-soft: 0.14;
+  --cx-alpha-medium: 0.24;
+  --cx-alpha-strong: 0.4;
+  --cx-alpha-dense: 0.72;
+  --cx-alpha-opaque: 1;
+  --cx-z-base: 0;
+  --cx-z-raised: 10;
+  --cx-z-dropdown: 1000;
+  --cx-z-sticky: 1100;
+  --cx-z-overlay: 1300;
+  --cx-z-modal: 1400;
+  --cx-z-toast: 1500;
+  --cx-z-tooltip: 1600;
+  }
+
+  :root,
+  [data-cx-theme='dark'] {
+  --cx-bg: #070a12;
+  --cx-bg-elevated: #0e1320;
+  --cx-fg: #eef2fa;
+  --cx-fg-muted: #a9b3c7;
+  --cx-fg-subtle: #6b768c;
+  --cx-border: #ffffff1f;
+  --cx-border-strong: #ffffff3d;
+  --cx-accent: #5cbcff;
+  --cx-accent-fg: #04101f;
+  --cx-accent-2: #a78bfa;
+  --cx-focus: #8fd3ff;
+  --cx-success: #34d399;
+  --cx-warning: #fbbf24;
+  --cx-danger: #fb7185;
+  --cx-highlight: #ffffff;
+  --cx-shade: #000000;
+  --cx-glass-tint: #ffffff;
+  --cx-glass-opacity: 0.08;
+  --cx-glass-blur: 18px;
+  --cx-glass-saturate: 1.6;
+  --cx-glass-border-opacity: 0.18;
+  --cx-glass-highlight: 0.35;
+  --cx-glass-shadow-opacity: 0.35;
+  --cx-liquid-tint: #ffffff;
+  --cx-liquid-opacity: 0.04;
+  --cx-liquid-blur: 6px;
+  --cx-liquid-saturate: 1.9;
+  --cx-liquid-border-opacity: 0.28;
+  --cx-liquid-highlight: 0.6;
+  --cx-liquid-shadow-opacity: 0.3;
+  --cx-liquid-refraction: 28;
+  --cx-liquid-bezel: 14px;
+  --cx-neu-base: #121826;
+  --cx-neu-light: #222c42;
+  --cx-neu-dark: #03050a;
+  --cx-neu-distance: 6px;
+  --cx-neu-blur: 16px;
+  --cx-neu-intensity: 0.9;
+  --cx-solid-depth: 4px;
+  --cx-solid-bevel: 0.45;
+  --cx-solid-gloss: 0.3;
+  --cx-solid-tone: var(--cx-accent);
+  --cx-light-angle: 135deg;
+  --cx-light-intensity: 1;
+  --cx-reflection: 0.5;
+  --cx-shadow-strength: 1.4;
+  }
+
+  [data-cx-theme='light'] {
+  --cx-bg: #e9edf5;
+  --cx-bg-elevated: #ffffff;
+  --cx-fg: #0e1320;
+  --cx-fg-muted: #4a5368;
+  --cx-fg-subtle: #8a95ab;
+  --cx-border: #0e13201a;
+  --cx-border-strong: #0e132038;
+  --cx-accent: #1a7ae6;
+  --cx-accent-fg: #ffffff;
+  --cx-accent-2: #7c3aed;
+  --cx-focus: #2f9bff;
+  --cx-success: #059669;
+  --cx-warning: #d97706;
+  --cx-danger: #e11d48;
+  --cx-highlight: #ffffff;
+  --cx-shade: #1b2440;
+  --cx-glass-tint: #ffffff;
+  --cx-glass-opacity: 0.42;
+  --cx-glass-blur: 18px;
+  --cx-glass-saturate: 1.8;
+  --cx-glass-border-opacity: 0.7;
+  --cx-glass-highlight: 0.9;
+  --cx-glass-shadow-opacity: 0.14;
+  --cx-liquid-tint: #ffffff;
+  --cx-liquid-opacity: 0.18;
+  --cx-liquid-blur: 4px;
+  --cx-liquid-saturate: 2;
+  --cx-liquid-border-opacity: 0.8;
+  --cx-liquid-highlight: 1;
+  --cx-liquid-shadow-opacity: 0.12;
+  --cx-liquid-refraction: 28;
+  --cx-liquid-bezel: 14px;
+  --cx-neu-base: #e9edf5;
+  --cx-neu-light: #ffffff;
+  --cx-neu-dark: #b8c1d3;
+  --cx-neu-distance: 6px;
+  --cx-neu-blur: 14px;
+  --cx-neu-intensity: 0.95;
+  --cx-solid-depth: 4px;
+  --cx-solid-bevel: 0.6;
+  --cx-solid-gloss: 0.35;
+  --cx-solid-tone: var(--cx-accent);
+  --cx-light-angle: 160deg;
+  --cx-light-intensity: 0.9;
+  --cx-reflection: 0.5;
+  --cx-shadow-strength: 0.6;
+  }
+
+  [data-cx-theme='dark'] {
+  color-scheme: dark;
+  }
+
+  [data-cx-theme='light'] {
+  color-scheme: light;
+  }
+
+  :root,
+  [data-cx-theme] {
+  --cx-light-x: sin(var(--cx-light-angle));
+  --cx-light-y: calc(cos(var(--cx-light-angle)) * -1);
+  --cx-elevation-0: none;
+  --cx-elevation-1: 0px 1px 2px 0px color-mix(in srgb, var(--cx-shade) calc(18% * var(--cx-shadow-strength, 1)), transparent), 0px 2px 6px 0px color-mix(in srgb, var(--cx-shade) calc(10% * var(--cx-shadow-strength, 1)), transparent);
+  --cx-elevation-2: 0px 2px 4px 0px color-mix(in srgb, var(--cx-shade) calc(16% * var(--cx-shadow-strength, 1)), transparent), 0px 8px 20px -4px color-mix(in srgb, var(--cx-shade) calc(20% * var(--cx-shadow-strength, 1)), transparent);
+  --cx-elevation-3: 0px 4px 8px 0px color-mix(in srgb, var(--cx-shade) calc(14% * var(--cx-shadow-strength, 1)), transparent), 0px 16px 40px -8px color-mix(in srgb, var(--cx-shade) calc(28% * var(--cx-shadow-strength, 1)), transparent);
+  --cx-elevation-4: 0px 8px 16px 0px color-mix(in srgb, var(--cx-shade) calc(14% * var(--cx-shadow-strength, 1)), transparent), 0px 28px 64px -12px color-mix(in srgb, var(--cx-shade) calc(34% * var(--cx-shadow-strength, 1)), transparent);
+  --cx-elevation-5: 0px 12px 24px 0px color-mix(in srgb, var(--cx-shade) calc(16% * var(--cx-shadow-strength, 1)), transparent), 0px 40px 96px -16px color-mix(in srgb, var(--cx-shade) calc(42% * var(--cx-shadow-strength, 1)), transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+    --cx-motion-scale: 0;
+    }
+  }
+}
+

@@ -1,14 +1,20 @@
 /*
- * Clexxus 3D UI — folha de estilos da biblioteca.
+ * Clexxus 3D UI — folha de estilos da biblioteca (publicada como clexxus-3d-ui/styles.css).
  *
  * - Sem preflight: a biblioteca nunca reseta o CSS do projeto consumidor.
- * - Prefixo nx: em todas as utilities (nx:flex, nx:rounded-xl...).
- * - Varre apenas o código-fonte da própria biblioteca.
+ * - Prefixo cx: em todas as utilities (cx:flex, cx:rounded-xl, cx:bg-accent...).
+ * - Tokens gerados a partir de src/tokens + src/themes (pnpm tokens).
+ * - Varre apenas o código-fonte dos componentes da biblioteca.
  */
 @layer theme, base, components, utilities;
 
-@import 'tailwindcss/theme.css' layer(theme) prefix(nx);
-@import 'tailwindcss/utilities.css' layer(utilities) prefix(nx) source(none);
+@import 'tailwindcss/theme.css' layer(theme) prefix(cx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(cx) source(none);
+
+@import './generated/tokens.css';
+@import './materials.css';
 
 @source '../';
 @source not '../**/*.test.{ts,tsx}';
+@source not '../**/*.stories.tsx';
+@source not '../docs';
