@@ -16,6 +16,11 @@ const entries = {
   index: resolve(import.meta.dirname, 'src/index.ts'),
   'three/index': resolve(import.meta.dirname, 'src/three/index.ts'),
   'tokens/index': resolve(import.meta.dirname, 'src/tokens/index.ts'),
+  'meta/index': resolve(import.meta.dirname, 'src/meta/index.ts'),
+  'components/GlassButton/index': resolve(
+    import.meta.dirname,
+    'src/components/GlassButton/index.ts',
+  ),
 };
 
 const externalPackages = [

@@ -1,4 +1,5 @@
 import { MATERIAL_KINDS, useClexxusTheme } from 'clexxus-3d-ui';
+import { GlassButton } from 'clexxus-3d-ui/glass-button';
 
 const LABELS = {
   glass: 'Glass',
@@ -21,18 +22,11 @@ export function App() {
         <header className="flex items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">Clexxus 3D UI</h1>
-            <p className="mt-1 text-sm text-(--cx-fg-muted)">
-              Playground · Etapa 2 — design tokens e materiais
-            </p>
+            <p className="mt-1 text-sm text-(--cx-fg-muted)">Playground · Etapa 3 — GlassButton</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setTheme(scheme === 'dark' ? 'light' : 'dark')}
-            className="cx-surface cx-pressable rounded-full px-4 py-2 text-sm font-medium"
-            data-cx-material="glass"
-          >
+          <GlassButton shape="pill" onClick={() => setTheme(scheme === 'dark' ? 'light' : 'dark')}>
             Tema: {scheme === 'dark' ? 'Dark' : 'Light'}
-          </button>
+          </GlassButton>
         </header>
 
         <section className="grid grid-cols-2 gap-5 md:grid-cols-4">
@@ -51,6 +45,22 @@ export function App() {
               </div>
             </div>
           ))}
+        </section>
+
+        <section className="flex flex-wrap items-center gap-4">
+          <GlassButton tone="accent">Glass</GlassButton>
+          <GlassButton material="liquid" shape="pill">
+            Liquid Glass
+          </GlassButton>
+          <div className="rounded-3xl bg-(--cx-neu-base) p-3">
+            <GlassButton material="neumorphic">Neumorphic</GlassButton>
+          </div>
+          <GlassButton material="solid" tone="accent">
+            Solid 3D
+          </GlassButton>
+          <GlassButton material="solid" tone="danger" loading loadingText="Excluindo…">
+            Excluir
+          </GlassButton>
         </section>
       </div>
     </main>

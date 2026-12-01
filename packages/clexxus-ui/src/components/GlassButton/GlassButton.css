@@ -1,0 +1,238 @@
+/*
+ * GlassButton
+ * Estrutura: <button class="cx-surface cx-pressable cx-button" data-cx-material data-size data-shape data-tone>
+ *   ::before  véu de hover · ::after brilho que segue o ponteiro
+ *   .cx-button__icon / .cx-button__label / .cx-button__spinner
+ */
+@layer components {
+  .cx-button {
+    /* Escala — sobrescrita por data-size */
+    --cx-button-h: 40px;
+    --cx-button-px: 16px;
+    --cx-button-fs: 14px;
+    --cx-button-icon: 18px;
+    --cx-button-gap: 8px;
+    --cx-button-radius: var(--cx-radius-md);
+    /* Tom — sobrescrito por data-tone */
+    --cx-button-tone: var(--cx-fg);
+    --cx-button-tone-fg: var(--cx-bg);
+    --cx-button-hover: color-mix(in srgb, var(--cx-highlight) 8%, transparent);
+
+    appearance: none;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cx-button-gap);
+    height: var(--cx-button-h);
+    min-width: var(--cx-button-h);
+    padding: 0 var(--cx-button-px);
+    border-radius: var(--cx-button-radius);
+    font-family: var(--cx-font-sans);
+    font-size: var(--cx-button-fs);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    vertical-align: middle;
+  }
+
+  /* ------------------------------------------------------------ tamanhos */
+  .cx-button[data-size='sm'] {
+    --cx-button-h: 32px;
+    --cx-button-px: 12px;
+    --cx-button-fs: 13px;
+    --cx-button-icon: 16px;
+    --cx-button-gap: 6px;
+    --cx-button-radius: var(--cx-radius-sm);
+  }
+  .cx-button[data-size='lg'] {
+    --cx-button-h: 48px;
+    --cx-button-px: 20px;
+    --cx-button-fs: 15px;
+    --cx-button-icon: 20px;
+    --cx-button-radius: var(--cx-radius-lg);
+  }
+  .cx-button[data-size='xl'] {
+    --cx-button-h: 56px;
+    --cx-button-px: 26px;
+    --cx-button-fs: 16px;
+    --cx-button-icon: 22px;
+    --cx-button-gap: 10px;
+    --cx-button-radius: var(--cx-radius-xl);
+  }
+
+  /* -------------------------------------------------------------- formas */
+  .cx-button[data-shape='pill'],
+  .cx-button[data-shape='circle'] {
+    --cx-button-radius: var(--cx-radius-full);
+  }
+  .cx-button[data-shape='circle'] {
+    width: var(--cx-button-h);
+    padding: 0;
+  }
+  .cx-button[data-full-width] {
+    width: 100%;
+  }
+
+  /* ---------------------------------------------------------------- tons */
+  .cx-button[data-tone='accent'] {
+    --cx-button-tone: var(--cx-accent);
+    --cx-button-tone-fg: var(--cx-accent-fg);
+  }
+  .cx-button[data-tone='success'] {
+    --cx-button-tone: var(--cx-success);
+    --cx-button-tone-fg: var(--cx-accent-fg);
+  }
+  .cx-button[data-tone='danger'] {
+    --cx-button-tone: var(--cx-danger);
+    --cx-button-tone-fg: var(--cx-accent-fg);
+  }
+
+  /* Vidro tingido pelo tom */
+  .cx-button:not([data-tone='neutral']):is(
+      [data-cx-material='glass'],
+      [data-cx-material='liquid']
+    ) {
+    --cx-surface-bg: color-mix(
+      in srgb,
+      var(--cx-button-tone) clamp(16%, calc(var(--cx-glass-opacity) * 260%), 34%),
+      transparent
+    );
+    --cx-surface-border: color-mix(in srgb, var(--cx-button-tone) 45%, var(--cx-highlight) 20%);
+    --cx-surface-fg: color-mix(in srgb, var(--cx-button-tone) 30%, var(--cx-fg));
+    --cx-button-hover: color-mix(in srgb, var(--cx-button-tone) 14%, transparent);
+  }
+
+  /* Sólido usa o tom como corpo */
+  .cx-button[data-cx-material='solid'] {
+    --cx-solid-tone: var(--cx-button-tone);
+    --cx-surface-fg: var(--cx-button-tone-fg);
+    --cx-button-hover: color-mix(in srgb, #fff 10%, transparent);
+  }
+
+  /* Neumórfico: o tom colore o texto */
+  .cx-button[data-cx-material='neumorphic'] {
+    --cx-surface-fg: var(--cx-button-tone);
+    --cx-button-hover: color-mix(in srgb, var(--cx-neu-light) 20%, transparent);
+  }
+  .cx-button[data-cx-material='neumorphic'][data-tone='neutral'] {
+    --cx-surface-fg: var(--cx-fg);
+  }
+
+  /* ------------------------------------------------------- camadas/estado */
+  .cx-button::before,
+  .cx-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity calc(var(--cx-duration-base) * var(--cx-motion-scale, 1))
+      var(--cx-ease-standard);
+  }
+
+  /* Véu de hover */
+  .cx-button::before {
+    background: var(--cx-button-hover);
+  }
+
+  /* Brilho especular que segue o ponteiro (definido via --cx-pointer-x/y) */
+  .cx-button::after {
+    background: radial-gradient(
+      circle calc(var(--cx-button-h) * 2.2) at var(--cx-pointer-x, 50%) var(--cx-pointer-y, 0%),
+      color-mix(in srgb, var(--cx-highlight) calc(var(--cx-reflection, 0.5) * 50%), transparent),
+      transparent 70%
+    );
+  }
+
+  @media (hover: hover) {
+    .cx-button:hover:not(:disabled, [aria-disabled='true'])::before {
+      opacity: 1;
+    }
+    .cx-button[data-glow]:hover:not(:disabled, [aria-disabled='true'])::after {
+      opacity: 1;
+    }
+  }
+
+  .cx-button:focus-visible {
+    outline: 2px solid var(--cx-focus);
+    outline-offset: 2px;
+  }
+
+  .cx-button:disabled,
+  .cx-button[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+  .cx-button:disabled {
+    opacity: 0.45;
+    filter: saturate(0.6);
+  }
+  .cx-button[data-loading] {
+    cursor: progress;
+  }
+
+  /* ------------------------------------------------------------ conteúdo */
+  .cx-button__label,
+  .cx-button__icon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    transition: opacity calc(var(--cx-duration-fast) * var(--cx-motion-scale, 1))
+      var(--cx-ease-standard);
+  }
+
+  .cx-button__icon {
+    flex: none;
+    justify-content: center;
+    width: var(--cx-button-icon);
+    height: var(--cx-button-icon);
+  }
+  .cx-button__icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+  /* Ícone passado como children (ex.: shape="circle") */
+  .cx-button__label > svg:only-child {
+    flex: none;
+    width: var(--cx-button-icon);
+    height: var(--cx-button-icon);
+  }
+
+  .cx-button[data-loading]:not([data-loading-text]) :is(.cx-button__label, .cx-button__icon) {
+    opacity: 0;
+  }
+
+  .cx-button__spinner {
+    z-index: 1;
+    width: calc(var(--cx-button-icon) * 0.95);
+    height: calc(var(--cx-button-icon) * 0.95);
+    animation: cx-spin calc(800ms * max(var(--cx-motion-scale, 1), 1)) linear infinite;
+  }
+  .cx-button[data-loading]:not([data-loading-text]) .cx-button__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+  .cx-button__spinner circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 42 100;
+  }
+
+  @media (forced-colors: active) {
+    .cx-button:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

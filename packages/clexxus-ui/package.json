@@ -20,6 +20,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./glass-button": {
+      "clexxus-source": "./src/components/GlassButton/index.ts",
+      "types": "./dist/components/GlassButton/index.d.ts",
+      "import": "./dist/components/GlassButton/index.js"
+    },
     "./three": {
       "clexxus-source": "./src/three/index.ts",
       "types": "./dist/three/index.d.ts",
@@ -29,6 +34,11 @@
       "clexxus-source": "./src/tokens/index.ts",
       "types": "./dist/tokens/index.d.ts",
       "import": "./dist/tokens/index.js"
+    },
+    "./meta": {
+      "clexxus-source": "./src/meta/index.ts",
+      "types": "./dist/meta/index.d.ts",
+      "import": "./dist/meta/index.js"
     },
     "./styles.css": {
       "clexxus-source": "./src/styles/index.css",
@@ -81,7 +91,6 @@
     }
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.2"
   },

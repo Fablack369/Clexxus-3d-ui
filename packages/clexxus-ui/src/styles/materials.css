@@ -207,9 +207,15 @@
     --cx-surface-press-offset: var(--cx-solid-depth);
   }
 
+  /* Refração real (SVG) — ativada pelo provider apenas onde é suportada (Chromium). */
+  [data-cx-liquid='refract'] [data-cx-material='liquid'] {
+    --cx-surface-backdrop: var(--cx-liquid-filter, url(#cx-liquid-refraction))
+      blur(var(--cx-liquid-blur)) saturate(var(--cx-liquid-saturate)) brightness(1.04);
+  }
+
   /* ------------------------------------------------- interação (opcional) */
   .cx-pressable {
-    transition-property: box-shadow, transform, background, border-color, color, opacity;
+    transition-property: box-shadow, translate, background, border-color, color, opacity;
     transition-duration: calc(var(--cx-duration-fast) * var(--cx-motion-scale, 1));
     transition-timing-function: var(--cx-ease-standard);
   }
@@ -217,7 +223,8 @@
   .cx-pressable:active:not(:disabled, [aria-disabled='true']),
   .cx-pressable[data-pressed] {
     box-shadow: var(--cx-surface-shadow-pressed);
-    transform: translateY(var(--cx-surface-press-offset));
+    /* `translate` (e não `transform`) para compor com animações de escala do Motion. */
+    translate: 0 var(--cx-surface-press-offset);
   }
 
   /* ------------------------------------------------------------ fallbacks */
@@ -233,7 +240,8 @@
   /* Usuário pediu menos transparência. */
   @media (prefers-reduced-transparency: reduce) {
     [data-cx-material='glass'],
-    [data-cx-material='liquid'] {
+    [data-cx-material='liquid'],
+    [data-cx-liquid] [data-cx-material='liquid'] {
       --cx-surface-bg: var(--cx-bg-elevated);
       --cx-surface-backdrop: none;
     }

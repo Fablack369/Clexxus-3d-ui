@@ -12,7 +12,11 @@
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(cx) source(none);
 
 @import './generated/tokens.css';
+@import './base.css';
 @import './materials.css';
+
+/* Componentes */
+@import '../components/GlassButton/GlassButton.css';
 
 @source '../';
 @source not '../**/*.test.{ts,tsx}';

@@ -5,9 +5,14 @@ import {
   useLayoutEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import {
+  LiquidRefractionFilter,
+  supportsBackdropRefraction,
+} from '../materials/filters/LiquidRefractionFilter';
 import { usePrefersColorScheme } from '../hooks/usePrefersColorScheme';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { CssVars } from '../utils/types';
@@ -21,6 +26,8 @@ export const builtInThemes: Record<BuiltInThemeName, ClexxusTheme> = {
   dark: darkTheme,
   light: lightTheme,
 };
+
+const noopSubscribe = () => () => {};
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -48,6 +55,11 @@ export interface ClexxusThemeProviderProps {
    * @default 'local'
    */
   scope?: 'local' | 'document';
+  /**
+   * Refração real (SVG) no material Liquid Glass. `auto` ativa apenas onde é suportada
+   * (Chromium); nos demais navegadores o vidro CSS é usado. @default 'auto'
+   */
+  liquidRefraction?: 'auto' | 'off';
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
@@ -68,6 +80,7 @@ export function ClexxusThemeProvider({
   speed = 1,
   reducedMotion = 'user',
   scope = 'local',
+  liquidRefraction = 'auto',
   className,
   style,
   children,
@@ -84,6 +97,13 @@ export function ClexxusThemeProvider({
       : themeInput === 'system'
         ? builtInThemes[systemScheme]
         : builtInThemes[themeInput];
+
+  const refractionSupported = useSyncExternalStore(
+    noopSubscribe,
+    supportsBackdropRefraction,
+    () => false,
+  );
+  const refract = liquidRefraction === 'auto' && refractionSupported;
 
   const isReduced = reducedMotion === 'always' || (reducedMotion === 'user' && userPrefersReduced);
   const motionScale = isReduced ? 0 : Math.max(0, speed);
@@ -120,16 +140,19 @@ export function ClexxusThemeProvider({
     if (scope !== 'document') return;
     const root = document.documentElement;
     root.setAttribute('data-cx-theme', resolved.scheme);
+    if (refract) root.setAttribute('data-cx-liquid', 'refract');
     const entries = Object.entries(vars) as [string, string][];
     for (const [name, v] of entries) root.style.setProperty(name, v);
     return () => {
       root.removeAttribute('data-cx-theme');
+      root.removeAttribute('data-cx-liquid');
       for (const [name] of entries) root.style.removeProperty(name);
     };
-  }, [scope, resolved.scheme, vars]);
+  }, [scope, resolved.scheme, vars, refract]);
 
   const content = (
     <ClexxusThemeContext.Provider value={value}>
+      {refract && <LiquidRefractionFilter scale={resolved.materials.liquid.refraction} />}
       <MotionConfig reducedMotion={reducedMotion}>{children}</MotionConfig>
     </ClexxusThemeContext.Provider>
   );
@@ -140,6 +163,7 @@ export function ClexxusThemeProvider({
     <div
       data-cx-root=""
       data-cx-theme={resolved.scheme}
+      data-cx-liquid={refract ? 'refract' : undefined}
       className={className}
       style={{ ...(vars as CSSProperties), ...style }}
     >

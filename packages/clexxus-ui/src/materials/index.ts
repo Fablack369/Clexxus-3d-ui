@@ -11,3 +11,9 @@ export {
   type SolidParams,
 } from './surface';
 export { physicalMaterialPresets, type PhysicalMaterialParams } from './physical';
+export {
+  LIQUID_FILTER_ID,
+  LiquidRefractionFilter,
+  supportsBackdropRefraction,
+  type LiquidRefractionFilterProps,
+} from './filters/LiquidRefractionFilter';
