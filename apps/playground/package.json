@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:dist": "vite build --mode dist",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:pages": "vite build --mode dist --base ./"
   },
   "dependencies": {
     "clexxus-3d-ui": "workspace:*"

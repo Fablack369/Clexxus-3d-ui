@@ -11,3 +11,4 @@ coverage
 .env.*
 !.env.example
 tests/consumer/node_modules
+_site

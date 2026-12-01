@@ -55,6 +55,14 @@ export function Topbar({
             ))}
           </ol>
         </nav>
+        {import.meta.env.VITE_STORYBOOK_URL && (
+          <a
+            href={import.meta.env.VITE_STORYBOOK_URL}
+            className="rounded-md px-2.5 py-1.5 text-sm text-cx-fg-muted no-underline hover:text-cx-fg"
+          >
+            Storybook
+          </a>
+        )}
         <a
           href="https://github.com/Fablack369/Clexxus-3d-ui"
           target="_blank"

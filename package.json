@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify:package": "node scripts/verify-package.mjs",
-    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm --filter playground build:dist && pnpm build-storybook"
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm --filter playground build:dist && pnpm build-storybook",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

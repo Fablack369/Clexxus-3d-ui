@@ -6,6 +6,9 @@ system centralizado.
 
 > Status: **primeira entrega concluída** (v0.1.0). [![CI](https://github.com/Fablack369/Clexxus-3d-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/Fablack369/Clexxus-3d-ui/actions/workflows/ci.yml)
 
+**Ao vivo:** [playground](https://fablack369.github.io/Clexxus-3d-ui/) ·
+[Storybook](https://fablack369.github.io/Clexxus-3d-ui/storybook/) — publicados pelo GitHub Pages a cada push na `main`.
+
 ## Estrutura
 
 ```
@@ -22,18 +25,19 @@ docs/                 → arquitetura, tokens, guia de componentes e ADRs
 
 ## Scripts (raiz)
 
-| Comando                | O que faz                                                   |
-| ---------------------- | ----------------------------------------------------------- |
-| `pnpm install`         | instala o workspace                                         |
-| `pnpm dev`             | playground em modo dev (usa o código-fonte da lib, com HMR) |
-| `pnpm storybook`       | Storybook em http://localhost:6006                          |
-| `pnpm build:lib`       | build da biblioteca (`packages/clexxus-ui/dist`)            |
-| `pnpm build`           | build da biblioteca + playground                            |
-| `pnpm test`            | testes (Vitest + Testing Library)                           |
-| `pnpm typecheck`       | checagem de tipos de todos os pacotes                       |
-| `pnpm lint` / `format` | ESLint / Prettier                                           |
-| `pnpm verify`          | lint + formato + tipos + testes + todos os builds           |
-| `pnpm verify:package`  | empacota e testa o tarball num projeto consumidor real      |
+| Comando                | O que faz                                                         |
+| ---------------------- | ----------------------------------------------------------------- |
+| `pnpm install`         | instala o workspace                                               |
+| `pnpm dev`             | playground em modo dev (usa o código-fonte da lib, com HMR)       |
+| `pnpm storybook`       | Storybook em http://localhost:6006                                |
+| `pnpm build:lib`       | build da biblioteca (`packages/clexxus-ui/dist`)                  |
+| `pnpm build`           | build da biblioteca + playground                                  |
+| `pnpm test`            | testes (Vitest + Testing Library)                                 |
+| `pnpm typecheck`       | checagem de tipos de todos os pacotes                             |
+| `pnpm lint` / `format` | ESLint / Prettier                                                 |
+| `pnpm verify`          | lint + formato + tipos + testes + todos os builds                 |
+| `pnpm verify:package`  | empacota e testa o tarball num projeto consumidor real            |
+| `pnpm build:pages`     | monta o site do GitHub Pages em `_site/` (playground + Storybook) |
 
 Para validar o playground contra o pacote **compilado** (como um consumidor externo):
 `pnpm build:lib && pnpm --filter playground build:dist`.
