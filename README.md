@@ -4,7 +4,7 @@ Biblioteca pessoal de componentes visuais para React — **Glassmorphism**, **Li
 **Neumorphism** e **componentes 3D** (Three.js / React Three Fiber) — guiada por um design
 system centralizado.
 
-> Status: **Etapa 4 — GlassSwitch** concluída. Ver roadmap abaixo.
+> Status: **Etapa 5 — infraestrutura 3D** concluída. Ver roadmap abaixo.
 
 ## Estrutura
 
@@ -64,6 +64,19 @@ import { GlassSwitch } from 'clexxus-3d-ui/glass-switch';
 <GlassSwitch label="Wi-Fi" defaultChecked />;
 ```
 
+3D (entry separado — three.js só é baixado quando o canvas aparece):
+
+```tsx
+import { lazy } from 'react';
+import { ClexxusCanvas } from 'clexxus-3d-ui/three';
+
+const Scene = lazy(() => import('./Scene')); // usa GlassShape, ClexxusMaterial, useTween3D…
+
+<ClexxusCanvas label="Formas de vidro" animate>
+  <Scene />
+</ClexxusCanvas>;
+```
+
 Detalhes dos tokens: [docs/TOKENS.md](docs/TOKENS.md).
 
 ## Roadmap — primeira entrega
@@ -72,6 +85,6 @@ Detalhes dos tokens: [docs/TOKENS.md](docs/TOKENS.md).
 2. ✅ Design tokens, temas (dark/light/custom), materiais (Glass, Liquid, Neumorphic, Solid) e ThemeProvider
 3. ✅ GlassButton (4 materiais, tons, tamanhos, formas, ícones, loading, refração Liquid Glass)
 4. ✅ GlassSwitch (4 materiais, controlado/não controlado, label/descrição, ícones, formulários)
-5. ⬜ Infraestrutura 3D (NexusCanvas, detecção, fallback, materiais)
+5. ✅ Infraestrutura 3D (ClexxusCanvas sob demanda, qualidade por dispositivo, fallback CSS, luzes/ambiente/materiais do tema, GlassShape, useTween3D)
 6. ⬜ Playground completo
 7. ⬜ Empacotamento validado + documentação de arquitetura

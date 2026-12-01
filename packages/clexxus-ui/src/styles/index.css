@@ -18,6 +18,7 @@
 /* Componentes */
 @import '../components/GlassButton/GlassButton.css';
 @import '../components/GlassSwitch/GlassSwitch.css';
+@import '../three/canvas/ClexxusCanvas.css';
 
 @source '../';
 @source not '../**/*.test.{ts,tsx}';

@@ -1,6 +1,10 @@
+import { lazy } from 'react';
 import { MATERIAL_KINDS, useClexxusTheme } from 'clexxus-3d-ui';
 import { GlassButton } from 'clexxus-3d-ui/glass-button';
 import { GlassSwitch } from 'clexxus-3d-ui/glass-switch';
+import { ClexxusCanvas } from 'clexxus-3d-ui/three';
+
+const HeroScene = lazy(() => import('./scenes/HeroScene'));
 
 const LABELS = {
   glass: 'Glass',
@@ -24,7 +28,7 @@ export function App() {
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">Clexxus 3D UI</h1>
             <p className="mt-1 text-sm text-(--cx-fg-muted)">
-              Playground · Etapa 4 — GlassButton + GlassSwitch
+              Playground · Etapa 5 — infraestrutura 3D
             </p>
           </div>
           <GlassSwitch
@@ -76,6 +80,20 @@ export function App() {
             <GlassSwitch label="Neumorphic" material="neumorphic" />
           </div>
           <GlassSwitch label="Solid" material="solid" tone="danger" defaultChecked />
+        </section>
+
+        <section
+          className="cx-surface h-[380px] rounded-3xl"
+          data-cx-material="glass"
+          data-testid="scene"
+        >
+          <ClexxusCanvas
+            label="Formas 3D de vidro, liquid glass e sólido"
+            animate
+            camera={{ position: [0, 0, 6] }}
+          >
+            <HeroScene />
+          </ClexxusCanvas>
         </section>
       </div>
     </main>
